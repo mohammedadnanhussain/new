@@ -57,13 +57,16 @@ const footerLinks: FooterSection[] = [
   },
 ]
 
-export function Footer() {
+// `animate={false}` renders the footer without framer-motion's opacity-0 entry
+// state, so its links are visible in the server-rendered HTML. Used by the 404
+// page, which must read correctly even if client JS never runs.
+export function Footer({ animate = true }: { animate?: boolean } = {}) {
   return (
     <footer className="md:rounded-t-6xl relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center rounded-t-4xl border-t bg-[radial-gradient(35%_128px_at_50%_0%,theme(backgroundColor.white/8%),transparent)] px-6 py-12 lg:py-16">
       <div className="bg-foreground/20 absolute top-0 right-1/2 left-1/2 h-px w-1/3 -translate-x-1/2 -translate-y-1/2 rounded-full blur" />
 
       <div className="grid w-full gap-8 xl:grid-cols-3 xl:gap-8">
-        <AnimatedContainer className="space-y-4">
+        <AnimatedContainer animate={animate} className="space-y-4">
           <Link href="/">
             <Image src="/logo.webp" alt="AS Scale Logo" width={160} height={48} className="h-12 w-auto object-contain cursor-pointer" />
           </Link>
@@ -74,7 +77,7 @@ export function Footer() {
 
         <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2 xl:mt-0">
           {footerLinks.map((section, index) => (
-            <AnimatedContainer key={section.label} delay={0.1 + index * 0.1}>
+            <AnimatedContainer key={section.label} animate={animate} delay={0.1 + index * 0.1}>
               <div className="mb-10 md:mb-0">
                 <h3 className="text-xs">{section.label}</h3>
                 <ul className="text-muted-foreground mt-4 space-y-1 text-sm">
@@ -110,11 +113,12 @@ export function Footer() {
 
 type ViewAnimationProps = {
   delay?: number
+  animate?: boolean
   className?: ComponentProps<typeof motion.div>["className"]
   children: ReactNode
 }
 
-function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationProps) {
+function AnimatedContainer({ className, animate = true, delay = 0.1, children }: ViewAnimationProps) {
   const shouldReduceMotion = useReducedMotion()
   const [mounted, setMounted] = useState(false)
 
@@ -126,6 +130,12 @@ function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationPr
   // before mount would emit a different tree than the server sent and fail
   // hydration, which drops the whole boundary to client rendering.
   const reduce = mounted && shouldReduceMotion
+
+  // Plain div: motion.div would server-render its `initial` opacity-0 and stay
+  // invisible until hydration.
+  if (!animate) {
+    return <div className={className}>{children}</div>
+  }
 
   return (
     <motion.div
