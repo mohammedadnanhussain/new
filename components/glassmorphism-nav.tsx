@@ -24,49 +24,63 @@ export function GlassmorphismNav() {
       setHasLoaded(true)
     }, 100)
 
-    const controlNavbar = () => {
-      if (typeof window !== "undefined") {
-        const currentScrollY = window.scrollY
+    let rafId = 0
 
-        console.log("[v0] Scroll event - currentScrollY:", currentScrollY, "lastScrollY:", lastScrollY.current)
+    const evaluateScroll = () => {
+      rafId = 0
+      const currentScrollY = window.scrollY
 
-        // Only hide/show after scrolling past 50px to avoid flickering at top
-        if (currentScrollY > 50) {
-          if (currentScrollY > lastScrollY.current && currentScrollY - lastScrollY.current > 5) {
-            // Scrolling down - hide navbar
-            console.log("[v0] Hiding navbar - scrolling down")
-            setIsVisible(false)
-          } else if (lastScrollY.current - currentScrollY > 5) {
-            // Scrolling up - show navbar
-            console.log("[v0] Showing navbar - scrolling up")
-            setIsVisible(true)
-          }
-        } else {
-          // Always show navbar when near top
-          console.log("[v0] Showing navbar - near top")
+      // Only hide/show after scrolling past 50px to avoid flickering at top
+      if (currentScrollY > 50) {
+        if (currentScrollY > lastScrollY.current && currentScrollY - lastScrollY.current > 5) {
+          // Scrolling down - hide navbar
+          setIsVisible(false)
+        } else if (lastScrollY.current - currentScrollY > 5) {
+          // Scrolling up - show navbar
           setIsVisible(true)
         }
+      } else {
+        // Always show navbar when near top
+        setIsVisible(true)
+      }
 
-        lastScrollY.current = currentScrollY
+      lastScrollY.current = currentScrollY
+    }
+
+    // Coalesce scroll events into one read per frame — mobile fires these far more
+    // often than the navbar needs, and reading scrollY per event forces layout.
+    const controlNavbar = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(evaluateScroll)
       }
     }
 
     if (typeof window !== "undefined") {
       window.addEventListener("scroll", controlNavbar, { passive: true })
-      console.log("[v0] Scroll listener added")
 
       return () => {
         window.removeEventListener("scroll", controlNavbar)
+        if (rafId) cancelAnimationFrame(rafId)
         clearTimeout(timer)
-        console.log("[v0] Scroll listener removed")
       }
     }
 
     return () => clearTimeout(timer)
   }, []) // Removed lastScrollY dependency to prevent infinite re-renders
 
+  // Keep the page from scrolling behind the open mobile menu.
+  useEffect(() => {
+    if (!isOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [isOpen])
+
   const scrollToTop = () => {
-    console.log("[v0] Scrolling to top")
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
@@ -75,34 +89,34 @@ export function GlassmorphismNav() {
       return
     }
 
-    console.log("[v0] Attempting to scroll to:", href)
     const element = document.querySelector(href)
     if (element) {
-      console.log("[v0] Found element:", element)
-
       const rect = element.getBoundingClientRect()
       const currentScrollY = window.pageYOffset || document.documentElement.scrollTop
       const elementAbsoluteTop = rect.top + currentScrollY
       const navbarHeight = 100
       const targetPosition = Math.max(0, elementAbsoluteTop - navbarHeight)
 
-      console.log("[v0] Element rect.top:", rect.top)
-      console.log("[v0] Current scroll position:", currentScrollY)
-      console.log("[v0] Element absolute top:", elementAbsoluteTop)
-      console.log("[v0] Target scroll position:", targetPosition)
-
       window.scrollTo({
         top: targetPosition,
         behavior: "smooth",
       })
-    } else {
-      console.log("[v0] Element not found for:", href)
     }
     setIsOpen(false)
   }
 
   return (
     <>
+      {/* Backdrop lives outside <nav>: the nav's -translate-x-1/2 makes it the
+          containing block for fixed children, which would trap this to the nav's box. */}
+      <div
+        className={`md:hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300 ${
+          isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={() => setIsOpen(false)}
+        aria-hidden="true"
+      />
+
       <nav
         className={`fixed top-4 md:top-8 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ${
           isVisible ? "translate-y-0 opacity-100" : "-translate-y-20 md:-translate-y-24 opacity-0"
@@ -191,15 +205,6 @@ export function GlassmorphismNav() {
         </div>
 
         <div className="md:hidden relative">
-          {/* Backdrop overlay */}
-          <div
-            className={`fixed inset-0 bg-black/20 backdrop-blur-sm transition-all duration-300 ${
-              isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-            onClick={() => setIsOpen(false)}
-            style={{ top: "0", left: "0", right: "0", bottom: "0", zIndex: -1 }}
-          />
-
           {/* Menu container */}
           <div
             className={`mt-2 w-[90vw] max-w-xs mx-auto transition-all duration-500 ease-out transform-gpu ${

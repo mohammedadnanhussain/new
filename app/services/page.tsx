@@ -312,14 +312,14 @@ export default function ServicesPage() {
         <div className="relative z-10 flex flex-col flex-grow">
           <GlassmorphismNav />
 
-          <main className="flex-grow pt-36 pb-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+          <main className="flex-grow pt-28 sm:pt-36 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
             {/* Background glow */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[600px] bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.04),transparent_60%)] pointer-events-none" />
 
             <div className="max-w-[1200px] mx-auto relative z-10">
               
               {/* Hero Section */}
-              <div className="text-center mb-24 mt-8 flex flex-col items-center animate-fade-in-up">
+              <div className="text-center mb-14 sm:mb-24 mt-4 sm:mt-8 flex flex-col items-center animate-fade-in-up">
                 <div
                   className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-medium mb-6 tracking-wider"
                   style={{
@@ -331,23 +331,23 @@ export default function ServicesPage() {
                   <span className="w-1.5 h-1.5 rounded-full bg-white/60"></span> OUR SERVICES
                 </div>
 
-                <h1 className="text-4xl md:text-5xl lg:text-[56px] font-semibold mb-6 text-[#FFFFFF] tracking-tight leading-tight max-w-[900px]">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-semibold mb-6 text-[#FFFFFF] tracking-tight leading-tight max-w-[900px]">
                   Intelligent AI Solutions Built to Scale Your Business
                 </h1>
 
-                <p className="text-[17px] md:text-[19px] max-w-[700px] mx-auto leading-relaxed" style={{ color: "#A1A6B2" }}>
+                <p className="text-[15px] sm:text-[17px] md:text-[19px] max-w-[700px] mx-auto leading-relaxed" style={{ color: "#A1A6B2" }}>
                   From autonomous AI agents and voice receptionists to custom workflow automation and software, we help businesses eliminate manual work and boost operational efficiency.
                 </p>
               </div>
 
               {/* Services Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 mb-20 sm:mb-32">
                 {services.map((service, index) => {
                   const Icon = service.icon
                   return (
                     <div
                       key={service.id}
-                      className="group flex flex-col rounded-[24px] p-8 transition-all duration-500 hover:-translate-y-1 relative overflow-hidden"
+                      className="group flex flex-col rounded-[24px] p-6 sm:p-8 transition-all duration-500 hover:-translate-y-1 relative overflow-hidden"
                       style={{
                         backgroundColor: "#111317",
                         border: "1px solid rgba(255,255,255,0.08)",
@@ -393,12 +393,12 @@ export default function ServicesPage() {
               </div>
 
               {/* Process Section */}
-              <div className="mb-32">
-                <div className="text-center mb-16">
+              <div className="mb-20 sm:mb-32">
+                <div className="text-center mb-10 sm:mb-16">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-medium mb-4 tracking-wider" style={{ backgroundColor: "#111317", borderColor: "rgba(255,255,255,0.08)", color: "#A1A6B2" }}>
                     HOW WE WORK
                   </div>
-                  <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-4">
                     Our 5-Step Automation Framework
                   </h2>
                   <p className="text-slate-400 max-w-2xl mx-auto text-[16px]">
@@ -406,7 +406,7 @@ export default function ServicesPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6">
                   {processSteps.map((step, idx) => (
                     <div
                       key={idx}
@@ -421,15 +421,15 @@ export default function ServicesPage() {
               </div>
 
               {/* FAQs Section */}
-              <div className="mb-32 max-w-3xl mx-auto">
-                <div className="text-center mb-12">
-                  <h2 className="text-3xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+              <div className="mb-20 sm:mb-32 max-w-3xl mx-auto">
+                <div className="text-center mb-8 sm:mb-12">
+                  <h2 className="text-2xl sm:text-3xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
                   <p className="text-slate-400">Everything you need to know about partnering with AS Scale.</p>
                 </div>
 
-                <div className="space-y-6">
+                <div className="space-y-4 sm:space-y-6">
                   {faqs.map((faq, idx) => (
-                    <div key={idx} className="p-6 rounded-[20px] bg-[#111317] border border-white/10">
+                    <div key={idx} className="p-5 sm:p-6 rounded-[20px] bg-[#111317] border border-white/10">
                       <h3 className="text-[18px] font-semibold text-white mb-3">{faq.question}</h3>
                       <p className="text-[14.5px] text-slate-400 leading-relaxed">{faq.answer}</p>
                     </div>
@@ -438,17 +438,17 @@ export default function ServicesPage() {
               </div>
 
               {/* CTA Section */}
-              <div className="p-10 md:p-14 rounded-[32px] bg-gradient-to-br from-[#111317] to-[#0A0C10] border border-white/10 text-center relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+              <div className="p-6 sm:p-10 md:p-14 rounded-[24px] sm:rounded-[32px] bg-gradient-to-br from-[#111317] to-[#0A0C10] border border-white/10 text-center relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
                 <div className="relative z-10 max-w-2xl mx-auto">
-                  <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
                     Ready to Transform Your Business with AI?
                   </h2>
-                  <p className="text-[16px] text-slate-300 mb-8 leading-relaxed">
+                  <p className="text-[15px] sm:text-[16px] text-slate-300 mb-8 leading-relaxed">
                     Book a free consultation call with our team. We'll analyze your workflows and design a custom AI automation strategy tailored to your business.
                   </p>
                   <Link
                     href="/contact-us"
-                    className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-slate-200 transition-all hover:scale-105"
+                    className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-slate-200 transition-all hover:scale-105"
                   >
                     Book a Free Consultation <ArrowRight className="w-5 h-5" />
                   </Link>

@@ -1,6 +1,7 @@
 "use client"
 import type React from "react"
 import type { ComponentProps, ReactNode } from "react"
+import { useEffect, useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import { FacebookIcon, InstagramIcon, LinkedinIcon, YoutubeIcon } from "lucide-react"
 import Image from "next/image"
@@ -115,15 +116,25 @@ type ViewAnimationProps = {
 
 function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationProps) {
   const shouldReduceMotion = useReducedMotion()
+  const [mounted, setMounted] = useState(false)
 
-  if (shouldReduceMotion) {
-    return children
-  }
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  // The server always renders the animated markup. Branching on the media query
+  // before mount would emit a different tree than the server sent and fail
+  // hydration, which drops the whole boundary to client rendering.
+  const reduce = mounted && shouldReduceMotion
 
   return (
     <motion.div
       initial={{ filter: "blur(4px)", translateY: -8, opacity: 0 }}
-      whileInView={{ filter: "blur(0px)", translateY: 0, opacity: 1 }}
+      whileInView={
+        reduce
+          ? { filter: "blur(0px)", translateY: 0, opacity: 1, transition: { duration: 0 } }
+          : { filter: "blur(0px)", translateY: 0, opacity: 1 }
+      }
       viewport={{ once: true }}
       transition={{ delay, duration: 0.8 }}
       className={className}

@@ -52,8 +52,9 @@ export function ContactForm() {
             type="text"
             id="firstName"
             placeholder="John"
+            autoComplete="given-name"
             {...register("firstName")}
-            className="w-full px-4 py-3.5 rounded-xl text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20"
+            className="w-full px-4 py-3.5 rounded-xl text-base text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20"
             style={{
               backgroundColor: "#16181D",
             }}
@@ -72,8 +73,9 @@ export function ContactForm() {
             type="text"
             id="lastName"
             placeholder="Doe"
+            autoComplete="family-name"
             {...register("lastName")}
-            className="w-full px-4 py-3.5 rounded-xl text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20"
+            className="w-full px-4 py-3.5 rounded-xl text-base text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20"
             style={{
               backgroundColor: "#16181D",
             }}
@@ -94,8 +96,10 @@ export function ContactForm() {
             type="email"
             id="email"
             placeholder="john@example.com"
+            autoComplete="email"
+            inputMode="email"
             {...register("email")}
-            className="w-full px-4 py-3.5 rounded-xl text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20"
+            className="w-full px-4 py-3.5 rounded-xl text-base text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20"
             style={{
               backgroundColor: "#16181D",
             }}
@@ -114,8 +118,10 @@ export function ContactForm() {
             type="tel"
             id="phone"
             placeholder="+1 (555) 000-0000"
+            autoComplete="tel"
+            inputMode="tel"
             {...register("phone")}
-            className="w-full px-4 py-3.5 rounded-xl text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20"
+            className="w-full px-4 py-3.5 rounded-xl text-base text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20"
             style={{
               backgroundColor: "#16181D",
             }}
@@ -136,7 +142,7 @@ export function ContactForm() {
           rows={5}
           placeholder="Tell us about your business goals and automation requirements..."
           {...register("message")}
-          className="w-full px-4 py-3.5 rounded-xl text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20 resize-none"
+          className="w-full px-4 py-3.5 rounded-xl text-base text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20 resize-none"
           style={{
             backgroundColor: "#16181D",
           }}

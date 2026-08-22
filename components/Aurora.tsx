@@ -122,10 +122,17 @@ export default function Aurora(props) {
     const ctn = ctnDom.current
     if (!ctn) return
 
+    const isSmallScreen = window.matchMedia("(max-width: 768px)").matches
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
     const renderer = new Renderer({
       alpha: true,
       premultipliedAlpha: true,
-      antialias: true,
+      // Antialiasing on a full-screen fragment shader is expensive on mobile GPUs
+      // and invisible on a soft gradient, so skip it on small screens.
+      antialias: !isSmallScreen,
+      // Cap pixel ratio: rendering this shader at 3x on a phone is pure battery drain.
+      dpr: Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1 : 2),
     })
     const gl = renderer.gl
     gl.clearColor(0, 0, 0, 0)
@@ -135,9 +142,22 @@ export default function Aurora(props) {
 
     let program
 
+    let lastWidth = 0
+    let lastHeight = 0
+
     function resize() {
       const width = window.innerWidth
       const height = window.innerHeight
+
+      // Mobile browsers grow/shrink innerHeight as the address bar hides on scroll.
+      // Reallocating the WebGL buffers for that causes visible jank, so ignore
+      // height-only changes on small screens and only react to real rotations.
+      if (isSmallScreen && width === lastWidth && Math.abs(height - lastHeight) < 120) {
+        return
+      }
+
+      lastWidth = width
+      lastHeight = height
       renderer.setSize(width, height)
       if (program) {
         program.uniforms.uResolution.value = [width, height]
@@ -172,25 +192,61 @@ export default function Aurora(props) {
 
     resize()
 
+    // Parsing the hex stops allocated three Colors every frame; cache until they change.
+    let cachedStopsKey = ""
+    let cachedStops = colorStopsArray
+
+    const resolveStops = (stops) => {
+      const key = stops.join("|")
+      if (key !== cachedStopsKey) {
+        cachedStopsKey = key
+        cachedStops = stops.map((hex) => {
+          const c = new Color(hex)
+          return [c.r, c.g, c.b]
+        })
+      }
+      return cachedStops
+    }
+
     let animateId = 0
-    const update = (t) => {
-      animateId = requestAnimationFrame(update)
+
+    const renderFrame = (t) => {
       const { time = t * 0.01, speed = 1.0 } = propsRef.current
       program.uniforms.uTime.value = time * speed * 0.1
       program.uniforms.uAmplitude.value = propsRef.current.amplitude ?? 1.0
       program.uniforms.uBlend.value = propsRef.current.blend ?? blend
-      const stops = propsRef.current.colorStops ?? colorStops
-      program.uniforms.uColorStops.value = stops.map((hex) => {
-        const c = new Color(hex)
-        return [c.r, c.g, c.b]
-      })
+      program.uniforms.uColorStops.value = resolveStops(propsRef.current.colorStops ?? colorStops)
       renderer.render({ scene: mesh })
     }
-    animateId = requestAnimationFrame(update)
+
+    const update = (t) => {
+      animateId = requestAnimationFrame(update)
+      renderFrame(t)
+    }
+
+    if (reduceMotion) {
+      // Draw the gradient once and leave it static.
+      renderFrame(0)
+    } else {
+      animateId = requestAnimationFrame(update)
+    }
+
+    // A backgrounded tab should not keep a full-screen shader running on a phone battery.
+    const handleVisibility = () => {
+      if (reduceMotion) return
+      if (document.hidden) {
+        cancelAnimationFrame(animateId)
+        animateId = 0
+      } else if (!animateId) {
+        animateId = requestAnimationFrame(update)
+      }
+    }
+    document.addEventListener("visibilitychange", handleVisibility)
 
     return () => {
       cancelAnimationFrame(animateId)
       window.removeEventListener("resize", resize)
+      document.removeEventListener("visibilitychange", handleVisibility)
       if (ctn && gl.canvas.parentNode === ctn) {
         ctn.removeChild(gl.canvas)
       }

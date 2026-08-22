@@ -124,7 +124,7 @@ export function ROICalculatorSection() {
                     value={inputs.businessType}
                     onValueChange={(value) => setInputs((prev) => ({ ...prev, businessType: value }))}
                   >
-                    <SelectTrigger className="bg-gray-700/50 border-gray-600 text-white">
+                    <SelectTrigger className="w-full data-[size=default]:h-11 bg-gray-700/50 border-gray-600 text-white">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent className="bg-gray-800 border-gray-700">

@@ -116,8 +116,8 @@ export function AITeamSection() {
   return (
     <section id="ai-team" ref={sectionRef} className="relative z-10">
       <div className="bg-white rounded-b-[3rem] pt-16 sm:pt-24 pb-16 sm:pb-24 px-4 relative overflow-hidden">
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-16">
+        <div className="container mx-auto relative z-10">
+          <div className="text-center mb-10 sm:mb-16">
             <div
               className={`inline-flex items-center gap-2 bg-slate-50 border border-slate-200 text-slate-700 px-4 py-2 rounded-full text-sm font-medium mb-6 transition-all duration-1000 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -128,7 +128,7 @@ export function AITeamSection() {
             </div>
 
             <h2
-              className={`text-4xl md:text-5xl font-bold text-slate-900 mb-4 transition-all duration-1000 delay-200 ${
+              className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4 transition-all duration-1000 delay-200 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
@@ -139,7 +139,7 @@ export function AITeamSection() {
             </h2>
 
             <p
-              className={`text-xl text-slate-600 max-w-2xl mx-auto transition-all duration-1000 delay-400 ${
+              className={`text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl mx-auto transition-all duration-1000 delay-400 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
             >
@@ -147,7 +147,7 @@ export function AITeamSection() {
             </p>
           </div>
 
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20 max-w-7xl mx-auto">
+          <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-12 lg:gap-20 max-w-7xl mx-auto">
             {/* Left side - Text content */}
             <div className="w-full lg:w-1/2 flex flex-col justify-center lg:h-[600px] space-y-6 lg:space-y-8 order-2 lg:order-1">
               <div

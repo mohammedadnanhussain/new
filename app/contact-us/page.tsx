@@ -57,14 +57,14 @@ export default function ContactUsPage() {
         <div className="relative z-10 flex flex-col flex-grow">
           <GlassmorphismNav />
 
-          <main className="flex-grow pt-36 pb-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+          <main className="flex-grow pt-28 sm:pt-36 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
             {/* Background radial glow */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[600px] bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.04),transparent_60%)] pointer-events-none" />
 
             <div className="max-w-[900px] mx-auto relative z-10">
               
               {/* Header */}
-              <div className="text-center mb-16 mt-8 flex flex-col items-center animate-fade-in-up">
+              <div className="text-center mb-10 sm:mb-16 mt-4 sm:mt-8 flex flex-col items-center animate-fade-in-up">
                 <div
                   className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-medium mb-6 tracking-wider"
                   style={{
@@ -76,17 +76,17 @@ export default function ContactUsPage() {
                   <span className="w-1.5 h-1.5 rounded-full bg-white/60"></span> GET IN TOUCH
                 </div>
 
-                <h1 className="text-4xl md:text-5xl lg:text-[56px] font-bold mb-6 text-[#FFFFFF] tracking-tight leading-tight">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold mb-6 text-[#FFFFFF] tracking-tight leading-tight">
                   Contact Us
                 </h1>
 
-                <p className="text-[17px] md:text-[19px] max-w-[650px] mx-auto leading-relaxed text-slate-400">
+                <p className="text-[15px] sm:text-[17px] md:text-[19px] max-w-[650px] mx-auto leading-relaxed text-slate-400">
                   Ready to transform your business with AI? Send us a message and our team will get back to you within 24 hours.
                 </p>
               </div>
 
               {/* 1. Top Section: Two Info Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-10">
                 {/* Card 1: E-mail */}
                 <div
                   className="relative rounded-2xl p-6 overflow-hidden flex items-start gap-4 transition-transform duration-300 hover:-translate-y-1"
@@ -107,7 +107,7 @@ export default function ContactUsPage() {
                     <h3 className="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1">E-mail</h3>
                     <a
                       href="mailto:muhammadadnan8368@gmail.com"
-                      className="text-base font-semibold text-white hover:text-slate-300 transition-colors break-all"
+                      className="inline-flex items-center min-h-[44px] text-base font-semibold text-white hover:text-slate-300 transition-colors break-all"
                     >
                       muhammadadnan8368@gmail.com
                     </a>
@@ -134,7 +134,7 @@ export default function ContactUsPage() {
                     <h3 className="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1">Phone</h3>
                     <a
                       href="tel:+19698198061"
-                      className="text-base font-semibold text-white hover:text-slate-300 transition-colors"
+                      className="inline-flex items-center min-h-[44px] text-base font-semibold text-white hover:text-slate-300 transition-colors"
                     >
                       +1(969) 819-8061
                     </a>
@@ -144,7 +144,7 @@ export default function ContactUsPage() {
 
               {/* 2. Form Container & Fields */}
               <div
-                className="rounded-3xl p-8 md:p-12 relative overflow-hidden"
+                className="rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-12 relative overflow-hidden"
                 style={{
                   backgroundColor: "#111317",
                   border: "1px solid rgba(255,255,255,0.08)",
