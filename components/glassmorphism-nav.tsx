@@ -13,10 +13,13 @@ const navigation = [
   { name: "Contact Us", href: "/contact-us" },
 ]
 
-export function GlassmorphismNav() {
+// `instantReveal` skips the mount-in fade so the header is visible in the
+// server-rendered HTML. Used by the 404 page, where the nav must show even if
+// client JS never runs. Defaults to the intro animation every other page uses.
+export function GlassmorphismNav({ instantReveal = false }: { instantReveal?: boolean } = {}) {
   const [isOpen, setIsOpen] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
-  const [hasLoaded, setHasLoaded] = useState(false)
+  const [hasLoaded, setHasLoaded] = useState(instantReveal)
   const lastScrollY = useRef(0)
 
   useEffect(() => {
