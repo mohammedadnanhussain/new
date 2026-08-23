@@ -19,10 +19,11 @@ Current active routes:
 - `/services` - Services Page
 - `/contact-us` - Contact Form / Booking
 - `/blog` - Blog Section
+- `/privacy` - Privacy Policy
 
 **Important Routing Context:**
 - `/about-us` was rebuilt from scratch as a single server component at `app/about-us/page.tsx` (all sections inline, matching `app/services/page.tsx`). The old `components/about/*` directory no longer exists — do not import from it.
-- The footer still links to several routes that do not exist yet and 404: `/features`, `/ai-team`, `/roi-calculator`, `/integration`, `/privacy`, `/terms`, `/case-studies`, `/docs`, `/support`.
+- The footer still links to several routes that do not exist yet and 404: `/features`, `/ai-team`, `/roi-calculator`, `/integration`, `/terms`, `/case-studies`, `/docs`, `/support`.
 
 ## Design System & Theming
 - **Mode:** Dark mode only. The `<html>` tag enforces `className="dark"`.
