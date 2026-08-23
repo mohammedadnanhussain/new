@@ -7,7 +7,7 @@ import { NavigationTransition } from "@/components/navigation-transition"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/google-tag-manager"
 import { Dancing_Script, Caveat } from "next/font/google"
-import Aurora from "@/components/Aurora"
+import Aurora from "@/components/aurora-loader"
 
 const dancingScript = Dancing_Script({
   subsets: ["latin"],

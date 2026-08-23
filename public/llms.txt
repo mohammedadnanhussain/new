@@ -1,0 +1,18 @@
+# AS Scale
+
+> AS Scale is an AI automation agency that builds websites, AI agents, AI voice agents, workflow automation, and custom software to help businesses automate operations and scale faster.
+
+## Pages
+
+- [Home](https://asscale.com/): Overview of AS Scale's AI automation services and the problems they solve for businesses losing leads to slow response times.
+- [Services](https://asscale.com/services): Full breakdown of what AS Scale builds — websites, AI agents, AI voice agents, workflow automation, and custom software.
+- [About Us](https://asscale.com/about-us): AS Scale's story and founder, Mohammed Adnan Hussain.
+- [Contact Us](https://asscale.com/contact-us): Contact form to book a free strategy call or send an enquiry directly.
+- [Blog](https://asscale.com/blog): Articles on AI automation, agents, and workflow tooling.
+- [Privacy Policy](https://asscale.com/privacy): What personal data AS Scale collects through this website, why, and who processes it.
+- [Terms & Conditions](https://asscale.com/terms): Terms governing use of this website and AS Scale's services.
+
+## Contact
+
+- Email: mohammedadnanhussain@asscale.com
+- Phone: +91 93906 24977

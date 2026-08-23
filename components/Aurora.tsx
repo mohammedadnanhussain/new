@@ -128,11 +128,14 @@ export default function Aurora(props) {
     const renderer = new Renderer({
       alpha: true,
       premultipliedAlpha: true,
-      // Antialiasing on a full-screen fragment shader is expensive on mobile GPUs
-      // and invisible on a soft gradient, so skip it on small screens.
-      antialias: !isSmallScreen,
-      // Cap pixel ratio: rendering this shader at 3x on a phone is pure battery drain.
-      dpr: Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1 : 2),
+      // Antialiasing a full-screen per-pixel noise shader is expensive on every
+      // GPU (and doubly so on the software rasterizer Lighthouse/CI use) and is
+      // invisible on a soft blurred gradient, so it's always off.
+      antialias: false,
+      // Always render at 1x regardless of devicePixelRatio: at 2x this shader was
+      // costing 4x the pixel work on desktop for a background element nobody
+      // looks at directly, and was the dominant cause of an ~18s desktop TBT.
+      dpr: 1,
     })
     const gl = renderer.gl
     gl.clearColor(0, 0, 0, 0)
@@ -219,8 +222,16 @@ export default function Aurora(props) {
       renderer.render({ scene: mesh })
     }
 
+    // A slow ambient gradient doesn't need to redraw at display refresh rate
+    // (which can be 120Hz+ on desktop) - cap it to 30fps so the shader runs
+    // roughly half as often, without any visible loss of smoothness.
+    const FRAME_INTERVAL_MS = 1000 / 30
+    let lastFrameTime = 0
+
     const update = (t) => {
       animateId = requestAnimationFrame(update)
+      if (t - lastFrameTime < FRAME_INTERVAL_MS) return
+      lastFrameTime = t
       renderFrame(t)
     }
 
