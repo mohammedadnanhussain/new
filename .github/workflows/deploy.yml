@@ -1,8 +1,10 @@
-name: Deploy to Hostinger
+# Superseded by Hostinger's native Git-connected deploy (its own build/host
+# pipeline, configured in hPanel, not GitHub Actions). This workflow never
+# completed a successful deploy and is disabled to avoid a second deploy
+# path fighting the one now live. Kept for reference / manual runs only.
+name: Deploy to Hostinger (disabled - superseded by Hostinger Git deploy)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch: {}
 
 jobs:
