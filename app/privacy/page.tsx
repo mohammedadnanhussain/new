@@ -13,9 +13,9 @@ export const metadata = {
 
 const LAST_UPDATED = "August 23, 2026"
 
-const CONTACT_EMAIL = "muhammadadnan8368@gmail.com"
-const CONTACT_PHONE = "+1 (969) 819-8061"
-const CONTACT_PHONE_HREF = "tel:+19698198061"
+const CONTACT_EMAIL = "mohammedadnanhussain@asscale.com"
+const CONTACT_PHONE = "+91 93906 24977"
+const CONTACT_PHONE_HREF = "tel:+919390624977"
 
 type Block =
   | { type: "p"; text: string }
