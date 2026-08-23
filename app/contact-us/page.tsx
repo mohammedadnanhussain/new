@@ -106,10 +106,10 @@ export default function ContactUsPage() {
                   <div>
                     <h3 className="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1">E-mail</h3>
                     <a
-                      href="mailto:muhammadadnan8368@gmail.com"
+                      href="mailto:mohammedadnanhussain@asscale.com"
                       className="inline-flex items-center min-h-[44px] text-base font-semibold text-white hover:text-slate-300 transition-colors break-all"
                     >
-                      muhammadadnan8368@gmail.com
+                      mohammedadnanhussain@asscale.com
                     </a>
                   </div>
                 </div>
@@ -133,10 +133,10 @@ export default function ContactUsPage() {
                   <div>
                     <h3 className="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1">Phone</h3>
                     <a
-                      href="tel:+19698198061"
+                      href="tel:+919390624977"
                       className="inline-flex items-center min-h-[44px] text-base font-semibold text-white hover:text-slate-300 transition-colors"
                     >
-                      +1(969) 819-8061
+                      +91 93906 24977
                     </a>
                   </div>
                 </div>
