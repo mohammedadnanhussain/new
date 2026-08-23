@@ -30,8 +30,10 @@ type PolicySection = {
 
 // Every claim below is true of the current codebase. The contact form emails
 // submissions through Resend (app/api/contact/route.ts) and writes to no
-// database; the only telemetry is Vercel Speed Insights, mounted in
-// app/layout.tsx. If any of that changes, this page must change with it.
+// database; the telemetry is Vercel Speed Insights plus a Google Tag Manager
+// container (components/google-tag-manager.tsx), both mounted in
+// app/layout.tsx. If any of that changes — including which tags are published
+// inside the GTM container — this page must change with it.
 const policySections: PolicySection[] = [
   {
     id: "introduction",
@@ -85,6 +87,7 @@ const policySections: PolicySection[] = [
         items: [
           "Performance and usage telemetry collected by Vercel Speed Insights — page load timings, approximate location at country level, browser and device type. This is aggregated performance data used to keep the site fast; it is not used to build a profile of you.",
           "Standard web server logs kept by our hosting provider, which may include your IP address, the pages requested, and timestamps. These are ordinary operational records.",
+          "Measurement data collected through Google Tag Manager, which we use to load and manage the measurement tags running on this site. Depending on the tags active in our container, this may include the pages you visit, the referring website, and general information about your browser and device. Section 6 explains this in more detail.",
         ],
       },
       {
@@ -93,7 +96,7 @@ const policySections: PolicySection[] = [
       },
       {
         type: "p",
-        text: "We do not collect payment card details, bank or financial information, government identifiers, health information, or any other special category or sensitive personal data through this website. We do not run advertising pixels, cross-site trackers, or third-party analytics beyond the performance telemetry described above.",
+        text: "We do not collect payment card details, bank or financial information, government identifiers, health information, or any other special category or sensitive personal data through this website. We do not sell the data described above, and we do not use it to build advertising profiles or to target you across other websites.",
       },
     ],
   },
@@ -164,6 +167,7 @@ const policySections: PolicySection[] = [
         items: [
           "Resend — delivers contact form submissions to our inbox as email. Your form contents pass through this service in transit.",
           "Vercel Speed Insights — collects the aggregated website performance telemetry described in Section 2.",
+          "Google (Google Tag Manager) — loads and manages the measurement tags running on this website. Google processes the request data needed to serve the container and to operate whichever tags we have published inside it.",
           "Hostinger — hosts this website and maintains the associated server logs.",
         ],
       },
@@ -179,11 +183,15 @@ const policySections: PolicySection[] = [
     blocks: [
       {
         type: "p",
-        text: "You will not see a cookie consent banner on this website, and that is deliberate rather than an oversight: we do not set advertising, marketing, profiling, or cross-site tracking cookies. There is no Google Analytics, no advertising pixel, and no social media tracker on this site.",
+        text: "This website uses Google Tag Manager. Tag Manager is a container: it does not measure anything by itself, it loads the measurement tags we choose to publish into it. Those tags, and any cookies or similar identifiers they set in your browser, are what actually collect data — so what is set depends on which tags are live in our container at the time you visit.",
       },
       {
         type: "p",
-        text: "Your browser will still make the ordinary technical requests needed to load and display pages, and our hosting and performance providers process those requests as described above. If we ever introduce cookies that require your consent, we will ask for it properly and update this policy first.",
+        text: "We use it for measurement — understanding how people find and move through this site so we can improve it. We do not use it to sell your data or to build an advertising profile of you. Your browser will also still make the ordinary technical requests needed to load and display pages, and our hosting and performance providers process those requests as described above.",
+      },
+      {
+        type: "p",
+        text: "You can control this yourself. Most browsers let you block or delete cookies through their settings, and browser-level tracking protection or an ad blocker will generally stop the container from loading at all. The site works normally either way. If we introduce tags that require your prior consent under the law that applies to you, we will ask for that consent properly and update this policy before doing so.",
       },
     ],
   },

@@ -5,6 +5,7 @@ import "./globals.css"
 import { PageTransition } from "@/components/page-transition"
 import { NavigationTransition } from "@/components/navigation-transition"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/google-tag-manager"
 import { Dancing_Script, Caveat } from "next/font/google"
 import Aurora from "@/components/Aurora"
 
@@ -44,6 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`font-sans antialiased ${dancingScript.variable} ${caveat.variable} bg-black min-h-screen text-white relative`}>
+        <GoogleTagManagerNoScript />
         <div className="fixed inset-0 w-full h-full pointer-events-none z-0">
           <Aurora colorStops={["#475569", "#64748b", "#475569"]} amplitude={1.2} blend={0.6} speed={0.8} />
         </div>
@@ -54,6 +56,7 @@ export default function RootLayout({
           </Suspense>
           <SpeedInsights />
         </div>
+        <GoogleTagManager />
       </body>
     </html>
   )
