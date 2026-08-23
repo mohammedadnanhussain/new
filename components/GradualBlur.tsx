@@ -130,7 +130,7 @@ function GradualBlur(props) {
 
       let blurValue
       if (config.exponential) {
-        blurValue = math.pow(2, progress * 4) * 0.0625 * currentStrength
+        blurValue = (math.pow(2, progress * 4) as number) * 0.0625 * currentStrength
       } else {
         blurValue = 0.0625 * (progress * config.divCount + 1) * currentStrength
       }
