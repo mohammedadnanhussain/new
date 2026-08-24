@@ -3,7 +3,7 @@ import type React from "react"
 import type { ComponentProps, ReactNode } from "react"
 import { useEffect, useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
-import { FacebookIcon, InstagramIcon, LinkedinIcon, YoutubeIcon } from "lucide-react"
+import { FacebookIcon, InstagramIcon, LinkedinIcon } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -20,41 +20,27 @@ interface FooterSection {
 
 const footerLinks: FooterSection[] = [
   {
-    label: "Product",
-    links: [
-      { title: "Features", href: "/features" },
-      { title: "AI Team", href: "/ai-team" },
-      { title: "ROI Calculator", href: "/roi-calculator" },
-      { title: "Integration", href: "/integration" },
-    ],
-  },
-  {
     label: "Company",
     links: [
       { title: "About Us", href: "/about-us" },
+      { title: "Services", href: "/services" },
+      { title: "Blog", href: "/blog" },
       { title: "Contact", href: "/contact-us" },
+    ],
+  },
+  {
+    label: "Legal",
+    links: [
       { title: "Privacy Policy", href: "/privacy" },
       { title: "Terms & Conditions", href: "/terms" },
     ],
   },
-  {
-    label: "Resources",
-    links: [
-      { title: "Blog", href: "/blog" },
-      { title: "Case Studies", href: "/case-studies" },
-      { title: "Documentation", href: "/docs" },
-      { title: "Support", href: "/support" },
-    ],
-  },
-  {
-    label: "Social Links",
-    links: [
-      { title: "Facebook", href: "#", icon: FacebookIcon },
-      { title: "Instagram", href: "#", icon: InstagramIcon },
-      { title: "Youtube", href: "#", icon: YoutubeIcon },
-      { title: "LinkedIn", href: "#", icon: LinkedinIcon },
-    ],
-  },
+]
+
+const socialLinks: FooterLink[] = [
+  { title: "LinkedIn", href: "https://www.linkedin.com/in/mohammed-adnan-hussain-98312b324/", icon: LinkedinIcon },
+  { title: "Instagram", href: "https://www.instagram.com/asscalehg/", icon: InstagramIcon },
+  { title: "Facebook", href: "https://www.facebook.com/asscalehg/", icon: FacebookIcon },
 ]
 
 // `animate={false}` renders the footer without framer-motion's opacity-0 entry
@@ -70,15 +56,29 @@ export function Footer({ animate = true }: { animate?: boolean } = {}) {
           <Link href="/">
             <Image src="/logo.webp" alt="AS Scale Logo" width={160} height={48} className="h-12 w-auto object-contain cursor-pointer" />
           </Link>
+          <div className="flex items-center gap-3">
+            {socialLinks.map((link) => (
+              <a
+                key={link.title}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.title}
+                className="text-muted-foreground hover:text-foreground hover:bg-foreground/5 flex size-9 items-center justify-center rounded-full border border-foreground/10 transition-colors"
+              >
+                {link.icon && <link.icon className="size-4" />}
+              </a>
+            ))}
+          </div>
           <div className="text-muted-foreground mt-8 text-sm md:mt-0 md:block hidden">
             <p>© {new Date().getFullYear()} AS Scale. All rights reserved.</p>
           </div>
         </AnimatedContainer>
 
-        <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2 xl:mt-0">
+        <div className="mt-10 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
           {footerLinks.map((section, index) => (
             <AnimatedContainer key={section.label} animate={animate} delay={0.1 + index * 0.1}>
-              <div className="mb-10 md:mb-0">
+              <div>
                 <h3 className="text-xs">{section.label}</h3>
                 <ul className="text-muted-foreground mt-4 space-y-1 text-sm">
                   {section.links.map((link) => (

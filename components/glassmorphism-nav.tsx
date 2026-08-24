@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import { Menu, X, ArrowRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { CALENDAR_BOOKING_URL } from "@/lib/constants"
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -173,13 +174,15 @@ export function GlassmorphismNav({ instantReveal = false }: { instantReveal?: bo
 
               {/* Desktop CTA Button */}
               <div className="hidden md:block">
-                <button
+                <a
+                  href={CALENDAR_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="relative bg-white hover:bg-gray-50 text-black font-medium px-6 py-2 rounded-full flex items-center transition-all duration-300 hover:scale-105 hover:shadow-lg cursor-pointer group"
-                  onClick={() => scrollToSection("#contact")}
                 >
                   <span className="mr-2">Book a Call</span>
                   <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
+                </a>
               </div>
 
               {/* Mobile Menu Button */}
@@ -247,18 +250,21 @@ export function GlassmorphismNav({ instantReveal = false }: { instantReveal?: bo
                   ),
                 )}
                 <div className="h-px bg-white/10 my-2" />
-                <button
+                <a
+                  href={CALENDAR_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`relative bg-white hover:bg-gray-50 text-black font-medium px-6 py-3 rounded-full flex items-center transition-all duration-300 hover:scale-105 hover:shadow-lg cursor-pointer group transform ${
                     isOpen ? "animate-mobile-menu-item" : ""
                   }`}
                   style={{
                     animationDelay: isOpen ? `${navigation.length * 80 + 150}ms` : "0ms",
                   }}
-                  onClick={() => scrollToSection("#contact")}
+                  onClick={() => setIsOpen(false)}
                 >
                   <span className="mr-2">Book a Call</span>
                   <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
+                </a>
               </div>
             </div>
           </div>

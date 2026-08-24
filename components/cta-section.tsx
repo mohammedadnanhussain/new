@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { ArrowRight } from "lucide-react"
+import { CALENDAR_BOOKING_URL } from "@/lib/constants"
 
 export function CTASection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -45,10 +46,15 @@ export function CTASection() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <button className="group inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] gap-3 px-6 py-4 md:px-12 md:py-6 bg-gradient-to-r from-white to-slate-100 text-slate-900 rounded-full font-semibold text-base md:text-lg hover:from-slate-50 hover:to-slate-200 transition-all duration-300 hover:scale-105 shadow-2xl cursor-pointer">
+            <a
+              href={CALENDAR_BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] gap-3 px-6 py-4 md:px-12 md:py-6 bg-gradient-to-r from-white to-slate-100 text-slate-900 rounded-full font-semibold text-base md:text-lg hover:from-slate-50 hover:to-slate-200 transition-all duration-300 hover:scale-105 shadow-2xl cursor-pointer"
+            >
               Book a Strategy Call
               <ArrowRight className="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-1 transition-transform duration-200" />
-            </button>
+            </a>
           </div>
         </div>
       </div>

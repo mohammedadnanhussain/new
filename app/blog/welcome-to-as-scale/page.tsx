@@ -1,6 +1,7 @@
 import { GlassmorphismNav } from "@/components/glassmorphism-nav"
 import { Footer } from "@/components/footer"
 import Head from "next/head"
+import { CALENDAR_BOOKING_URL } from "@/lib/constants"
 
 export const metadata = {
   title: "Welcome to AS Scale | AI Automation, AI Agents & Custom AI Solutions",
@@ -456,8 +457,10 @@ export default function WelcomeArticle() {
                 <p className="mb-8">
                   Let's discuss your business goals, identify automation opportunities, and design intelligent solutions that save time, improve efficiency, reduce costs, and support long-term growth.
                 </p>
-                <a 
-                  href="/contact-us"
+                <a
+                  href={CALENDAR_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-slate-200 transition-colors"
                 >
                   Book a Free Consultation

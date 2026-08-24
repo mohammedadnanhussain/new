@@ -35,7 +35,6 @@ Metadata routes:
 **Important Routing Context:**
 - **The sitemap is a hand-curated list, not auto-discovery.** When adding a new page or blog post, ASK the user whether it should be included in `app/sitemap.ts` before adding an entry. Do not replace the explicit `routes` array with a filesystem glob.
 - `/about-us` was rebuilt from scratch as a single server component at `app/about-us/page.tsx` (all sections inline, matching `app/services/page.tsx`). The old `components/about/*` directory no longer exists — do not import from it.
-- The footer still links to several routes that do not exist yet and 404: `/features`, `/ai-team`, `/roi-calculator`, `/integration`, `/case-studies`, `/docs`, `/support`.
 - Legal pages are **footer-only**. Do not add them to `GlassmorphismNav` or the `popularPages` array in `app/not-found.tsx`.
 
 ## Page Conventions
@@ -77,6 +76,11 @@ Metadata routes:
 - The same rule binds **tracking**: `app/privacy/page.tsx` sections 2, 5 and 6 name every processor and describe exactly what is collected. Adding a tag to the GTM container (GA4, a pixel, a session recorder) makes that page wrong until it is edited. There is deliberately **no cookie consent banner**; before publishing any advertising tag with EU traffic, Consent Mode v2 and a banner must land first.
 - Env vars (`.env.example`): `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`. `CONTACT_FROM_EMAIL` requires a domain verified in Resend.
 
+## Booking CTA (Google Calendar)
+- `lib/constants.ts` exports `CALENDAR_BOOKING_URL = process.env.NEXT_PUBLIC_CALENDAR_URL ?? "https://calendar.app.google/t5ai55ViWKrbg1m6A"` — the single source of truth for the "Book a Call" / "Free Audit" / "Book a Free Consultation" CTAs. Every such CTA is a plain `<a href={CALENDAR_BOOKING_URL} target="_blank" rel="noopener noreferrer">` (or a shadcn `<Button asChild>` wrapping one), not a `<button>` with an `onClick` handler — this matters for anything server-rendered or JS-disabled.
+- CTA locations: `components/hero-section.tsx`, `components/problem-solution-section.tsx`, `components/cta-section.tsx`, `components/glassmorphism-nav.tsx` (desktop + mobile "Book a Call"), and `app/about-us/page.tsx`, `app/services/page.tsx`, `app/terms/page.tsx`, `app/blog/welcome-to-as-scale/page.tsx` ("Book a Free Consultation"). Plain "Contact Us"/"Contact" links (nav item, footer) are intentionally **not** wired to the calendar — they stay on `/contact-us`, the general-inquiry form.
+- `NEXT_PUBLIC_CALENDAR_URL` is documented in `.env.example`/set in `.env.local`, but since the fallback literal in `lib/constants.ts` already **is** the real booking URL, production works even if the env var is never set in the Hostinger deploy UI — set it there only if the booking link ever needs to change without a code edit.
+
 ## Google Tag Manager
 - `components/google-tag-manager.tsx` exports `GoogleTagManager` (the `next/script` loader, `strategy="afterInteractive"`) and `GoogleTagManagerNoScript` (the `<noscript><iframe>` fallback). Both read `NEXT_PUBLIC_GTM_ID` and render `null` when it's unset — GTM is opt-in, never silently broken.
 - Mounted once in `app/layout.tsx`: the noscript iframe is the first child of `<body>`, the script loader sits at the end. One insertion covers every route.
@@ -98,7 +102,7 @@ Metadata routes:
 
 ## Known Global Components
 - `GlassmorphismNav`: The sticky, blurred top navigation bar. Nav items are defined at the top of `components/glassmorphism-nav.tsx`. Accepts `instantReveal`.
-- `Footer`: Standard website footer. Links live in the module-scope `footerLinks` array in `components/footer.tsx`. It is a **client component**; pass `animate={false}` to render it without framer-motion's `opacity-0` entry state (used by the 404 page so links are visible without JS).
+- `Footer`: Standard website footer, `components/footer.tsx`. Text links live in the module-scope `footerLinks` array, organized into two columns — **Company** (About Us, Services, Blog, Contact) and **Legal** (Privacy Policy, Terms & Conditions) — every entry points at a real route, no placeholder pages. Social icons (LinkedIn, Instagram, Facebook — real URLs) are a separate `socialLinks` array rendered as a circular icon row under the logo, not a text-link column; each opens `target="_blank"`. It is a **client component**; pass `animate={false}` to render it without framer-motion's `opacity-0` entry state (used by the 404 page so links are visible without JS).
 - `PageTransition`: Wrapper in `RootLayout` handling smooth routing transitions — see note below on why it's the only one.
 - `Aurora`: Fixed full-screen WebGL background mounted in `RootLayout` at `z-0`; page content sits in a `relative z-10` wrapper. Lazy-loaded client-side only (`components/aurora-loader.tsx`, `next/dynamic(..., { ssr: false })`) — do not defer/idle-delay its mount further, that was tried and made the "background takes time to appear" complaint worse instead of better. `Aurora.tsx`'s WebGL setup is wrapped in `try/catch` (falls back to a static CSS gradient in `Aurora.css` on WebGL failure — old iOS Safari, in-app webviews, low-power mode) rather than throwing silently.
 - **Hero heading (`components/hero-section.tsx`) is intentionally not wrapped in a fade-in animation class.** It's the page's LCP element; `animate-fade-in-hero`/`animate-fade-in-heading` used to hold it at `opacity: 0` for up to ~1.6s after first paint, which was the dominant cause of a 3.8s mobile LCP in PageSpeed Insights. The badge/subheading/buttons below it keep their `animate-fade-in-*` entrance classes — only the heading and its immediate wrapper render at full opacity from the server-rendered HTML onward. Don't re-add an opacity-hiding entrance animation to the `<h1>` or its wrapper.

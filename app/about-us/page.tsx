@@ -2,6 +2,7 @@ import { GlassmorphismNav } from "@/components/glassmorphism-nav"
 import { Footer } from "@/components/footer"
 import Image from "next/image"
 import Link from "next/link"
+import { CALENDAR_BOOKING_URL } from "@/lib/constants"
 import {
   AlertTriangle,
   ArrowRight,
@@ -580,12 +581,14 @@ export default function AboutUsPage() {
                     Let's discuss your goals, identify automation opportunities, and design intelligent solutions that save time, reduce costs, and support long-term growth.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-                    <Link
-                      href="/contact-us"
+                    <a
+                      href={CALENDAR_BOOKING_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-slate-200 transition-all hover:scale-105"
                     >
                       Book a Free Consultation <ArrowRight className="w-5 h-5" />
-                    </Link>
+                    </a>
                     <Link
                       href="/services"
                       className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white font-semibold hover:bg-white/5 transition-all"
