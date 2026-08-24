@@ -2,7 +2,7 @@
 import type React from "react"
 import type { ComponentProps, ReactNode } from "react"
 import { useEffect, useState } from "react"
-import { motion, useReducedMotion } from "framer-motion"
+import { motion, useReducedMotion } from "motion/react"
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
@@ -43,7 +43,7 @@ const socialLinks: FooterLink[] = [
   { title: "Facebook", href: "https://www.facebook.com/asscalehg/", icon: FacebookIcon },
 ]
 
-// `animate={false}` renders the footer without framer-motion's opacity-0 entry
+// `animate={false}` renders the footer without motion's opacity-0 entry
 // state, so its links are visible in the server-rendered HTML. Used by the 404
 // page, which must read correctly even if client JS never runs.
 export function Footer({ animate = true }: { animate?: boolean } = {}) {

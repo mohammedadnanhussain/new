@@ -2,6 +2,22 @@
 
 import { useEffect, useRef, useState } from "react"
 
+// These demos drive React state from timers that re-arm themselves forever. A
+// backgrounded tab has no reason to keep re-rendering them, so every demo gates
+// its timers on this as well as on `isActive`.
+function useDocumentVisible() {
+  const [visible, setVisible] = useState(true)
+
+  useEffect(() => {
+    const onChange = () => setVisible(!document.hidden)
+    onChange()
+    document.addEventListener("visibilitychange", onChange)
+    return () => document.removeEventListener("visibilitychange", onChange)
+  }, [])
+
+  return visible
+}
+
 const AnimatedChatDemo = ({ isActive }: { isActive: boolean }) => {
   const [messages, setMessages] = useState([
     { text: "Hi! How can I help you today?", isBot: true, visible: false },
@@ -9,18 +25,12 @@ const AnimatedChatDemo = ({ isActive }: { isActive: boolean }) => {
     { text: "Perfect! I can help with that. What service are you interested in?", isBot: true, visible: false },
   ])
   const [typingDots, setTypingDots] = useState(0)
-  const [currentTime, setCurrentTime] = useState(new Date())
   const [cycleCount, setCycleCount] = useState(0)
 
-  useEffect(() => {
-    const timeInterval = setInterval(() => {
-      setCurrentTime(new Date())
-    }, 1000)
-    return () => clearInterval(timeInterval)
-  }, [])
+  const documentVisible = useDocumentVisible()
 
   useEffect(() => {
-    if (!isActive) return
+    if (!isActive || !documentVisible) return
 
     const scenarios = [
       [
@@ -43,31 +53,41 @@ const AnimatedChatDemo = ({ isActive }: { isActive: boolean }) => {
     const currentScenario = scenarios[cycleCount % scenarios.length]
     setMessages(currentScenario.map((msg) => ({ ...msg, visible: false })))
 
-    const timer = setTimeout(() => {
+    // Every handle is tracked so cleanup can clear the nested ones too - the old
+    // version only cleared the outermost timeout, leaving the rest of the chain
+    // (and the typing interval) running after unmount.
+    const timers: number[] = []
+    const after = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms))
+
+    after(500, () => {
       setMessages((prev) => prev.map((msg, i) => ({ ...msg, visible: i === 0 })))
 
-      setTimeout(() => {
+      after(1500, () => {
         setMessages((prev) => prev.map((msg, i) => ({ ...msg, visible: i <= 1 })))
 
-        setTimeout(() => {
-          const typingInterval = setInterval(() => {
+        after(1000, () => {
+          const typingInterval = window.setInterval(() => {
             setTypingDots((prev) => (prev + 1) % 4)
           }, 500)
+          timers.push(typingInterval)
 
-          setTimeout(() => {
+          after(2000, () => {
             clearInterval(typingInterval)
             setMessages((prev) => prev.map((msg) => ({ ...msg, visible: true })))
 
-            setTimeout(() => {
-              setCycleCount((prev) => prev + 1)
-            }, 3000)
-          }, 2000)
-        }, 1000)
-      }, 1500)
-    }, 500)
+            after(3000, () => setCycleCount((prev) => prev + 1))
+          })
+        })
+      })
+    })
 
-    return () => clearTimeout(timer)
-  }, [isActive, cycleCount])
+    return () => {
+      timers.forEach((id) => {
+        clearTimeout(id)
+        clearInterval(id)
+      })
+    }
+  }, [isActive, documentVisible, cycleCount])
 
   return (
     <div className="bg-slate-50 rounded-lg p-4 h-32 overflow-hidden relative">
@@ -117,24 +137,30 @@ const AnimatedPhoneDemo = ({ isActive }: { isActive: boolean }) => {
   const [callState, setCallState] = useState<"idle" | "ringing" | "answered">("idle")
   const [callCount, setCallCount] = useState(0)
 
+  const documentVisible = useDocumentVisible()
+
   useEffect(() => {
-    if (!isActive) return
+    if (!isActive || !documentVisible) return
+
+    // Self-re-arming chain: track the pending handle so cleanup stops the cycle
+    // instead of leaving it running against an unmounted component.
+    let timer = 0
 
     const cycleCall = () => {
       setCallState("ringing")
-      setTimeout(() => {
+      timer = window.setTimeout(() => {
         setCallState("answered")
-        setTimeout(() => {
+        timer = window.setTimeout(() => {
           setCallState("idle")
           setCallCount((prev) => prev + 1)
-          setTimeout(cycleCall, 2000)
+          timer = window.setTimeout(cycleCall, 2000)
         }, 2000)
       }, 2000)
     }
 
-    const timer = setTimeout(cycleCall, 800)
+    timer = window.setTimeout(cycleCall, 800)
     return () => clearTimeout(timer)
-  }, [isActive])
+  }, [isActive, documentVisible])
 
   return (
     <div className="bg-slate-50 rounded-lg p-4 h-32 flex items-center justify-center relative">
@@ -217,14 +243,17 @@ const AnimatedEmailDemo = ({ isActive }: { isActive: boolean }) => {
   useEffect(() => {
     if (!isActive) return
 
-    emails.forEach((_, index) => {
-      setTimeout(
+    const timers = emails.map((_, index) =>
+      window.setTimeout(
         () => {
           setEmails((prev) => prev.map((email, i) => (i === index ? { ...email, status: "replied" } : email)))
         },
         1000 + index * 800,
-      )
-    })
+      ),
+    )
+
+    return () => timers.forEach(clearTimeout)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isActive])
 
   return (
@@ -265,10 +294,12 @@ const AnimatedLeadsDemo = ({ isActive }: { isActive: boolean }) => {
   useEffect(() => {
     if (!isActive) return
 
+    const timers: number[] = []
+
     leads.forEach((_, index) => {
-      setTimeout(() => {
+      timers.push(window.setTimeout(() => {
         const targetScore = [85, 92, 78][index]
-        const interval = setInterval(() => {
+        const interval = window.setInterval(() => {
           setLeads((prev) =>
             prev.map((lead, i) => {
               if (i === index && lead.score < targetScore) {
@@ -284,9 +315,18 @@ const AnimatedLeadsDemo = ({ isActive }: { isActive: boolean }) => {
           )
         }, 50)
 
-        setTimeout(() => clearInterval(interval), 1000)
-      }, index * 600)
+        timers.push(interval)
+        timers.push(window.setTimeout(() => clearInterval(interval), 1000))
+      }, index * 600))
     })
+
+    return () => {
+      timers.forEach((id) => {
+        clearTimeout(id)
+        clearInterval(id)
+      })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isActive])
 
   return (
@@ -323,14 +363,17 @@ const AnimatedIntegrationsDemo = ({ isActive }: { isActive: boolean }) => {
   useEffect(() => {
     if (!isActive) return
 
-    connections.forEach((_, index) => {
-      setTimeout(
+    const timers = connections.map((_, index) =>
+      window.setTimeout(
         () => {
           setConnections((prev) => prev.map((conn, i) => (i === index ? { ...conn, connected: true } : conn)))
         },
         500 + index * 400,
-      )
-    })
+      ),
+    )
+
+    return () => timers.forEach(clearTimeout)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isActive])
 
   return (
@@ -413,7 +456,6 @@ export function FeaturesSection() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          console.log("[v0] Features Section is now visible") // Added debug log
           setIsVisible(true)
         }
       },

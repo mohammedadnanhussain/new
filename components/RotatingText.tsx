@@ -1,6 +1,7 @@
 "use client"
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useState } from "react"
+import type { CSSProperties } from "react"
 import { motion, AnimatePresence } from "motion/react"
 
 import "./RotatingText.css"
@@ -138,18 +139,55 @@ const RotatingText = forwardRef((props, ref) => {
 
   useEffect(() => {
     if (!auto) return
-    const intervalId = setInterval(next, rotationInterval)
-    return () => clearInterval(intervalId)
+    // A permanently-running spring animation in the <h1> keeps the main thread
+    // and the compositor busy for the whole page load. Respect reduced motion,
+    // and stop entirely while the tab is hidden - same policy as Aurora.tsx.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+    let intervalId = 0
+
+    const start = () => {
+      if (!intervalId) intervalId = window.setInterval(next, rotationInterval)
+    }
+
+    const stop = () => {
+      if (intervalId) {
+        clearInterval(intervalId)
+        intervalId = 0
+      }
+    }
+
+    const handleVisibility = () => (document.hidden ? stop() : start())
+
+    start()
+    document.addEventListener("visibilitychange", handleVisibility)
+
+    return () => {
+      stop()
+      document.removeEventListener("visibilitychange", handleVisibility)
+    }
   }, [next, rotationInterval, auto])
 
+  // Without `layout` the box no longer animates between word widths, so reserve
+  // the widest word's width up front - otherwise every rotation is a layout
+  // shift. `ch` keeps it correct at every responsive font size.
+  const { style: restStyle, ...restProps } = rest as { style?: CSSProperties }
+  const longestText = texts.reduce((a, b) => (b.length > a.length ? b : a), "")
+
   return (
-    <motion.span className={cn("text-rotate", mainClassName)} {...rest} layout transition={transition}>
+    // No `layout` on either span: framer's layout animation re-measures the
+    // whole subtree every frame, and this rotates forever in the hero.
+    <motion.span
+      className={cn("text-rotate", mainClassName)}
+      {...restProps}
+      style={{ minWidth: `${longestText.length + 1}ch`, ...restStyle }}
+      transition={transition}
+    >
       <span className="text-rotate-sr-only">{texts[currentTextIndex]}</span>
       <AnimatePresence mode={animatePresenceMode} initial={animatePresenceInitial}>
         <motion.span
           key={currentTextIndex}
           className={cn(splitBy === "lines" ? "text-rotate-lines" : "text-rotate")}
-          layout
           aria-hidden="true"
         >
           {elements.map((wordObj, wordIndex, array) => {

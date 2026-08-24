@@ -1,7 +1,7 @@
 "use client"
 
 import { Renderer, Program, Mesh, Color, Triangle } from "ogl"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import "./Aurora.css"
 
@@ -118,12 +118,56 @@ export default function Aurora(props) {
 
   const ctnDom = useRef(null)
 
+  // Desktop shows the CSS gradient first and only spins up WebGL once the page
+  // has finished loading and the main thread is idle. Starting the shader on
+  // mount meant it was repainting the whole viewport throughout the load, which
+  // both blocked the main thread and stopped the Speed Index filmstrip settling.
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 768px)").matches) return
+
+    let cancelled = false
+    let idleId = 0
+    let timeoutId = 0
+
+    const schedule = () => {
+      if (cancelled) return
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(() => !cancelled && setReady(true), { timeout: 3000 })
+      } else {
+        // Safari has no requestIdleCallback; a short delay past load is close enough.
+        timeoutId = window.setTimeout(() => !cancelled && setReady(true), 500)
+      }
+    }
+
+    if (document.readyState === "complete") {
+      schedule()
+    } else {
+      window.addEventListener("load", schedule, { once: true })
+    }
+
+    return () => {
+      cancelled = true
+      window.removeEventListener("load", schedule)
+      if (idleId && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId)
+      if (timeoutId) clearTimeout(timeoutId)
+    }
+  }, [])
+
   useEffect(() => {
     const ctn = ctnDom.current
     if (!ctn) return
+    if (!ready) return
 
     const isSmallScreen = window.matchMedia("(max-width: 768px)").matches
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    // Phones keep the static CSS gradient in Aurora.css and never start WebGL.
+    // A full-viewport per-pixel shader repainting continuously is what kept the
+    // Lighthouse filmstrip from ever settling (13.5s Speed Index on mobile), and
+    // the gradient it falls back to is already the designed no-WebGL background.
+    if (isSmallScreen) return
 
     let renderer
     let gl
@@ -274,7 +318,7 @@ export default function Aurora(props) {
       gl.getExtension("WEBGL_lose_context")?.loseContext()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [amplitude])
+  }, [amplitude, ready])
 
   return <div ref={ctnDom} className="aurora-container" />
 }
