@@ -1,6 +1,10 @@
 .aurora-container {
   width: 100%;
   height: 100%;
+  /* Visible immediately, before the WebGL chunk loads/initializes (or if it
+     fails on an old/low-power mobile browser) so the background never sits
+     plain black while waiting. The canvas paints over this once it's ready. */
+  background: radial-gradient(ellipse at bottom, rgba(71, 85, 105, 0.25), transparent 70%);
 }
 
 /* Remove canvas styling to let WebGL renderer handle sizing */

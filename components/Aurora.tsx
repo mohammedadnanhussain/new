@@ -125,23 +125,33 @@ export default function Aurora(props) {
     const isSmallScreen = window.matchMedia("(max-width: 768px)").matches
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-    const renderer = new Renderer({
-      alpha: true,
-      premultipliedAlpha: true,
-      // Antialiasing a full-screen per-pixel noise shader is expensive on every
-      // GPU (and doubly so on the software rasterizer Lighthouse/CI use) and is
-      // invisible on a soft blurred gradient, so it's always off.
-      antialias: false,
-      // Always render at 1x regardless of devicePixelRatio: at 2x this shader was
-      // costing 4x the pixel work on desktop for a background element nobody
-      // looks at directly, and was the dominant cause of an ~18s desktop TBT.
-      dpr: 1,
-    })
-    const gl = renderer.gl
-    gl.clearColor(0, 0, 0, 0)
-    gl.enable(gl.BLEND)
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
-    gl.canvas.style.backgroundColor = "transparent"
+    let renderer
+    let gl
+    try {
+      renderer = new Renderer({
+        alpha: true,
+        premultipliedAlpha: true,
+        // Antialiasing a full-screen per-pixel noise shader is expensive on every
+        // GPU (and doubly so on the software rasterizer Lighthouse/CI use) and is
+        // invisible on a soft blurred gradient, so it's always off.
+        antialias: false,
+        // Always render at 1x regardless of devicePixelRatio: at 2x this shader was
+        // costing 4x the pixel work on desktop for a background element nobody
+        // looks at directly, and was the dominant cause of an ~18s desktop TBT.
+        dpr: 1,
+      })
+      gl = renderer.gl
+      gl.clearColor(0, 0, 0, 0)
+      gl.enable(gl.BLEND)
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+      gl.canvas.style.backgroundColor = "transparent"
+    } catch (err) {
+      // WebGL2 unavailable (older iOS Safari, in-app webviews, low-power mode,
+      // etc.) — leave the CSS gradient fallback in Aurora.css visible instead
+      // of throwing and leaving a blank/black background.
+      console.error("Aurora: WebGL initialization failed, falling back to static gradient", err)
+      return
+    }
 
     let program
 

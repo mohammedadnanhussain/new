@@ -20,6 +20,7 @@ export const metadata = {
   title: "Services | AI Automation, AI Agents & Custom Software | AS Scale",
   description: "Explore AS Scale's AI automation services: AI Agents, AI Voice Receptionists, Workflow Automation, Custom Software, and Seamless Business Integrations.",
   keywords: "AI Services, AI Automation, AI Agents, AI Voice Agents, Workflow Automation, Custom Software Development, Business Integrations, AS Scale",
+  alternates: { canonical: "/services" },
 }
 
 const services = [

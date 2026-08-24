@@ -6,6 +6,7 @@ import { ArrowRight, Calendar, Clock } from "lucide-react"
 export const metadata = {
   title: "Blog | AS Scale",
   description: "Stay updated with expert insights, AI tutorials, automation strategies, business growth tips, and real-world implementation guides.",
+  alternates: { canonical: "/blog" },
 }
 
 const blogPosts = [
@@ -21,9 +22,51 @@ const blogPosts = [
 ]
 
 export default function BlogPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://asscale.com/#organization",
+        name: "AS Scale",
+        url: "https://asscale.com",
+        logo: "https://asscale.com/logo.webp",
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://asscale.com/#website",
+        url: "https://asscale.com",
+        name: "AS Scale",
+        publisher: { "@id": "https://asscale.com/#organization" },
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://asscale.com/blog#webpage",
+        url: "https://asscale.com/blog",
+        name: "Blog | AS Scale",
+        description:
+          "Stay updated with expert insights, AI tutorials, automation strategies, business growth tips, and real-world implementation guides.",
+        isPartOf: { "@id": "https://asscale.com/#website" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://asscale.com/blog#breadcrumb",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://asscale.com" },
+          { "@type": "ListItem", position: 2, name: "Blog", item: "https://asscale.com/blog" },
+        ],
+      },
+    ],
+  }
+
   return (
-    <div className="min-h-screen flex flex-col text-white font-sans selection:bg-white/20 bg-transparent">
-      <div className="relative z-10 flex flex-col flex-grow">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="min-h-screen flex flex-col text-white font-sans selection:bg-white/20 bg-transparent">
+        <div className="relative z-10 flex flex-col flex-grow">
         <GlassmorphismNav />
 
         <main className="flex-grow pt-36 pb-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
@@ -105,6 +148,7 @@ export default function BlogPage() {
 
         <Footer />
       </div>
-    </div>
+      </div>
+    </>
   )
 }

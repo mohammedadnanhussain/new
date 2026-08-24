@@ -6,6 +6,7 @@ export const metadata = {
   title: "Welcome to AS Scale | AI Automation, AI Agents & Custom AI Solutions",
   description: "Welcome to AS Scale. We help businesses automate repetitive work with AI, AI Agents, Voice AI, workflow automation, and custom software.",
   keywords: "Welcome to AS Scale, AI Automation Company, AI Automation Services, AI Agents, AI Voice Agents, Workflow Automation, Business Automation, AI Solutions, AI Consulting, Intelligent Automation, Custom Software Development, AI Agency, AI Workflow Automation",
+  alternates: { canonical: "/blog/welcome-to-as-scale" },
 }
 
 export default function WelcomeArticle() {

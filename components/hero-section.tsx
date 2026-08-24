@@ -31,7 +31,7 @@ const Play = () => (
 export function HeroSection() {
   return (
     <section className="flex flex-col items-center justify-center px-4 pt-32 pb-16 md:pt-40 md:pb-24 relative min-h-[80vh]">
-      <div className="max-w-4xl mx-auto text-center relative z-10 animate-fade-in-hero">
+      <div className="max-w-4xl mx-auto text-center relative z-10">
         {/* Badge */}
         <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-medium mb-8 mt-12 animate-fade-in-badge">
           <span className="w-2 h-2 bg-white/60 rounded-full mr-2 animate-pulse"></span>
@@ -39,7 +39,7 @@ export function HeroSection() {
         </div>
 
         {/* Main Heading */}
-        <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-balance mb-6 animate-fade-in-heading">
+        <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-balance mb-6">
           <span className="text-foreground">Elevate your</span>
           <br />
           <span className="inline-flex items-center justify-center flex-wrap gap-2 mt-4 sm:mt-6 md:mt-8">

@@ -7,6 +7,7 @@ export const metadata = {
   title: "Contact Us | AI Automation & Custom Solutions | AS Scale",
   description: "Get in touch with AS Scale. We help businesses automate operations with AI Agents, Voice AI, workflow automation, and custom software.",
   keywords: "Contact AS Scale, AI Automation Agency Contact, AI Consulting, Hire AI Developers, Mohammed Adnan Hussain",
+  alternates: { canonical: "/contact-us" },
 }
 
 export default function ContactUsPage() {

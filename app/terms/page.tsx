@@ -9,6 +9,7 @@ export const metadata = {
     "The terms and conditions governing your use of the AS Scale website and our AI automation services — acceptable use, enquiries and engagements, intellectual property, disclaimers, and limitation of liability.",
   keywords:
     "AS Scale Terms and Conditions, Terms of Use, Website Terms, AI Automation Agency Terms, Service Agreement, Acceptable Use, Limitation of Liability",
+  alternates: { canonical: "/terms" },
 }
 
 const LAST_UPDATED = "August 23, 2026"

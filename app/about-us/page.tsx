@@ -20,6 +20,7 @@ export const metadata = {
     "Learn the story behind AS Scale, meet founder Mohammed Adnan Hussain, and see how we design practical AI automation that solves real operational problems for businesses.",
   keywords:
     "About AS Scale, AI Automation Agency, Mohammed Adnan Hussain, AS Scale Founder, AI Automation Company, AI Agents, Workflow Automation, Business Process Automation, Intelligent Automation, AI Consulting",
+  alternates: { canonical: "/about-us" },
 }
 
 // FOUNDER PHOTO — 800x800, 48KB.

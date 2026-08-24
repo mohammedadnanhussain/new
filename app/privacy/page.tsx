@@ -9,6 +9,7 @@ export const metadata = {
     "Read the AS Scale privacy policy: what personal data we collect through this website, how contact form submissions are handled, the third-party services we rely on, and your rights under India's DPDP Act and the GDPR.",
   keywords:
     "AS Scale Privacy Policy, Data Protection, DPDP Act 2023, GDPR, Personal Data, Contact Form Data, Cookies, Data Retention, AI Automation Agency Privacy",
+  alternates: { canonical: "/privacy" },
 }
 
 const LAST_UPDATED = "August 23, 2026"

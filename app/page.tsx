@@ -11,13 +11,33 @@ import { Footer } from "@/components/footer"
 export default function HomePage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "AS Scale",
-    url: "https://asscale.com",
-    logo: "https://asscale.com/logo.webp",
-    description: "AS Scale is an AI automation agency that builds websites, AI agents, AI voice agents, workflow automation, and custom software to help businesses automate operations and scale faster.",
-    sameAs: [],
-    knowsAbout: ["AI Automation", "Websites", "AI Agents", "Voice Agents", "Custom Software", "Workflow Automation"]
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://asscale.com/#organization",
+        name: "AS Scale",
+        url: "https://asscale.com",
+        logo: "https://asscale.com/logo.webp",
+        description: "AS Scale is an AI automation agency that builds websites, AI agents, AI voice agents, workflow automation, and custom software to help businesses automate operations and scale faster.",
+        sameAs: [],
+        knowsAbout: ["AI Automation", "Websites", "AI Agents", "Voice Agents", "Custom Software", "Workflow Automation"],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://asscale.com/#website",
+        url: "https://asscale.com",
+        name: "AS Scale",
+        publisher: { "@id": "https://asscale.com/#organization" },
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://asscale.com/#webpage",
+        url: "https://asscale.com",
+        name: "AI Automation Agency | AI Agents, Voice Agents & Custom Software | AS Scale",
+        isPartOf: { "@id": "https://asscale.com/#website" },
+        about: { "@id": "https://asscale.com/#organization" },
+      },
+    ],
   }
 
   return (
