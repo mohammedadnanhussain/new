@@ -1,8 +1,8 @@
 "use client"
 
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { useEffect, useRef, useState } from "react"
-import { CALENDAR_BOOKING_URL } from "@/lib/constants"
 
 const AlertTriangle = () => (
   <svg className="h-6 w-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -206,10 +206,10 @@ export function ProblemSolutionSection() {
             size="lg"
             className="bg-white text-black rounded-full px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-medium transition-all duration-300 hover:bg-gray-50 hover:scale-105 hover:shadow-lg group cursor-pointer"
           >
-            <a href={CALENDAR_BOOKING_URL} target="_blank" rel="noopener noreferrer">
+            <Link href="/book-a-call">
               Get Free Response Audit
               <ArrowRight />
-            </a>
+            </Link>
           </Button>
         </div>
       </div>

@@ -1,7 +1,6 @@
 import { GlassmorphismNav } from "@/components/glassmorphism-nav"
 import { Footer } from "@/components/footer"
 import Link from "next/link"
-import { CALENDAR_BOOKING_URL } from "@/lib/constants"
 import { 
   Bot, 
   Mic, 
@@ -448,14 +447,12 @@ export default function ServicesPage() {
                   <p className="text-[15px] sm:text-[16px] text-slate-300 mb-8 leading-relaxed">
                     Book a free consultation call with our team. We'll analyze your workflows and design a custom AI automation strategy tailored to your business.
                   </p>
-                  <a
-                    href={CALENDAR_BOOKING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/book-a-call"
                     className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-slate-200 transition-all hover:scale-105"
                   >
                     Book a Free Consultation <ArrowRight className="w-5 h-5" />
-                  </a>
+                  </Link>
                 </div>
               </div>
 
