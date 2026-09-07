@@ -27,6 +27,7 @@ type SitemapEntry = {
 const routes: SitemapEntry[] = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/services", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/book-a-call", changeFrequency: "monthly", priority: 0.9 },
   { path: "/about-us", changeFrequency: "monthly", priority: 0.8 },
   { path: "/contact-us", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.7 },

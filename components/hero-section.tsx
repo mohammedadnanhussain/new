@@ -1,6 +1,6 @@
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import RotatingText from "./RotatingText"
-import { CALENDAR_BOOKING_URL } from "@/lib/constants"
 
 const ArrowRight = () => (
   <svg
@@ -81,10 +81,10 @@ export function HeroSection() {
             size="lg"
             className="w-full sm:w-auto min-h-[48px] rounded-full px-8 py-4 text-base sm:text-lg font-medium border-border hover:bg-accent transition-all duration-200 hover:scale-105 group bg-transparent cursor-pointer flex items-center justify-center"
           >
-            <a href={CALENDAR_BOOKING_URL} target="_blank" rel="noopener noreferrer">
+            <Link href="/book-a-call">
               <Play />
               Book Free Strategy Call
-            </a>
+            </Link>
           </Button>
         </div>
 

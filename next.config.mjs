@@ -7,6 +7,13 @@ const nextConfig = {
   // producing a flat .next/standalone/. Pinning it here matches Next's own
   // suggested fix for the "inferred your workspace root" warning.
   outputFileTracingRoot: import.meta.dirname,
+  // googleapis/google-auth-library (Calendar API client, app/api/booking/*)
+  // and libphonenumber-js weren't getting traced into
+  // .next/standalone/node_modules at all under default bundling — this tells
+  // Next to require() them from real node_modules at runtime instead of
+  // trying to bundle/trace them away, which is what actually makes the
+  // standalone output (what Hostinger deploys) include their files.
+  serverExternalPackages: ["googleapis", "google-auth-library", "libphonenumber-js"],
   typescript: {
     ignoreBuildErrors: true,
   },

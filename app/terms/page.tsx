@@ -2,7 +2,6 @@ import { GlassmorphismNav } from "@/components/glassmorphism-nav"
 import { Footer } from "@/components/footer"
 import Link from "next/link"
 import { ArrowRight, Mail, Phone } from "lucide-react"
-import { CALENDAR_BOOKING_URL } from "@/lib/constants"
 
 export const metadata = {
   title: "Terms & Conditions | Using the AS Scale Website and Services",
@@ -514,14 +513,12 @@ export default function TermsAndConditionsPage() {
                     Terms out of the way — let&apos;s discuss the work. Tell us what you want automated and we will map out what is possible.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-                    <a
-                      href={CALENDAR_BOOKING_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href="/book-a-call"
                       className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-slate-200 transition-all hover:scale-105"
                     >
                       Book a Free Consultation <ArrowRight className="w-5 h-5" />
-                    </a>
+                    </Link>
                     <Link
                       href="/privacy"
                       className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white font-semibold hover:bg-white/5 transition-all"

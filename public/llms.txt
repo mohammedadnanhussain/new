@@ -7,7 +7,8 @@
 - [Home](https://asscale.com/): Overview of AS Scale's AI automation services and the problems they solve for businesses losing leads to slow response times.
 - [Services](https://asscale.com/services): Full breakdown of what AS Scale builds — websites, AI agents, AI voice agents, workflow automation, and custom software.
 - [About Us](https://asscale.com/about-us): AS Scale's story and founder, Mohammed Adnan Hussain.
-- [Contact Us](https://asscale.com/contact-us): Contact form to book a free strategy call or send an enquiry directly.
+- [Book a Call](https://asscale.com/book-a-call): Book a free strategy call — pick a date, time, and timezone, and the call is added straight to AS Scale's calendar.
+- [Contact Us](https://asscale.com/contact-us): Contact form to send a general enquiry.
 - [Blog](https://asscale.com/blog): Articles on AI automation, agents, and workflow tooling.
 - [Privacy Policy](https://asscale.com/privacy): What personal data AS Scale collects through this website, why, and who processes it.
 - [Terms & Conditions](https://asscale.com/terms): Terms governing use of this website and AS Scale's services.
