@@ -1,6 +1,7 @@
 import { GlassmorphismNav } from "@/components/glassmorphism-nav"
 import { Footer } from "@/components/footer"
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowRight, Calendar, Clock } from "lucide-react"
 
 export const metadata = {
@@ -10,6 +11,17 @@ export const metadata = {
 }
 
 const blogPosts = [
+  {
+    id: 2,
+    title: "AI Receptionist for Small Business: The Complete Guide",
+    excerpt: "See how an AI receptionist answers calls, books appointments, and fits into a small business.",
+    date: "Dec 18, 2026",
+    readTime: "8 min read",
+    category: "Voice AI",
+    slug: "/blog/ai-receptionist-for-small-business",
+    image: "/images/blog/ai-receptionist-for-small-business/ai-receptionist-for-small-business-featured.webp",
+    imageAlt: "AI receptionist for small business shown as a phone with a voice wave and calendar",
+  },
   {
     id: 1,
     title: "Welcome to AS Scale: Your Trusted Partner in AI Automation, AI Agents & Intelligent Business Growth",
@@ -125,6 +137,15 @@ export default function BlogPage() {
                       </div>
                     </div>
 
+                    {post.image && (
+                      <Image
+                        src={post.image}
+                        alt={post.imageAlt ?? ""}
+                        width={1200}
+                        height={720}
+                        className="mb-5 w-full rounded-xl"
+                      />
+                    )}
                     {/* Title */}
                     <h2 className="text-[20px] font-semibold leading-[1.35] mb-4 text-[#FFFFFF] group-hover:text-white transition-colors">
                       {post.title}
