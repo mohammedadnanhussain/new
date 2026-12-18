@@ -3,6 +3,7 @@ import Link from "next/link"
 import { GlassmorphismNav } from "@/components/glassmorphism-nav"
 import { Footer } from "@/components/footer"
 import { ReceptionistArticle } from "./article"
+import styles from "./article.module.css"
 
 const title = "AI Receptionist for Small Business: The Complete Guide"
 const description = "Learn how an AI receptionist for small business answers calls, books appointments, and hands off urgent requests. Compare options, costs, and setup steps."
@@ -38,11 +39,10 @@ export default function ReceptionistGuidePage() {
   }
   return (
     <div className="min-h-screen text-white">
-      <GlassmorphismNav />
-      <main className="mx-auto max-w-[840px] px-5 pb-24 pt-36 leading-relaxed sm:px-8">
+      <div className={styles.productionChrome}><GlassmorphismNav /></div>
+      <main className={styles.reader}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-        <Link href="/blog" className="inline-block pb-4 text-emerald-300 hover:underline">&larr; All articles</Link>
-        <ReceptionistArticle />
+        <ReceptionistArticle title={title} description={description} />
       </main>
       <Footer />
     </div>
