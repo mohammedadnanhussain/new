@@ -2,13 +2,15 @@
   "name": "my-v0-project",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "next build",
     "postbuild": "node scripts/copy-standalone-assets.mjs",
     "booking:authorize": "node scripts/authorize-booking-calendar.mjs",
     "check:production": "node scripts/check-production.mjs",
-    "check:security": "node --test scripts/check-api-state.cjs scripts/check-booking-security.cjs scripts/check-article-invitation.cjs",
+    "check:security": "node --test scripts/check-api-state.cjs scripts/check-booking-security.cjs scripts/check-article-invitation.cjs scripts/check-email-compatibility.cjs",
     "dev": "next dev",
     "lint": "next lint",
     "start": "next start"
@@ -89,6 +91,7 @@
   },
   "overrides": {
     "postcss": "$postcss",
-    "gaxios": "^7.3.1"
+    "gaxios": "^7.3.1",
+    "postal-mime": "^4.2.1"
   }
 }
