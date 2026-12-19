@@ -1,75 +1,66 @@
-import { zonedTimeToUtc } from "@/lib/timezone"
+import { addDays, formatSlotTime, localDate, startOfLocalDay } from "@/lib/timezone"
 
-// How far ahead the date picker allows booking. 24/7 availability makes
-// "forever" meaningless for a date picker UI — 30 days matches common
-// scheduling-tool defaults (Calendly's default window is also 30/60 days).
-export const BOOKING_HORIZON_DAYS = 30
-
-// No business-hours window (availability is 24/7) — only real calendar
-// conflicts and past times ever block a slot. Slots are back-to-back with no
-// buffer between bookings.
+export const BOOKING_HORIZON_DAYS = 90
 export const SLOT_MINUTES = 15
+export const SLOT_MS = SLOT_MINUTES * 60_000
 
 export type BusyRange = { start: string; end: string }
+export type SlotCandidate = { startUtc: string; label: string; showOffset?: boolean }
 
-export type SlotCandidate = {
-  /** UTC instant, ISO 8601 — what gets submitted back to the booking endpoint. */
-  startUtc: string
-  /** Human-readable time in the customer's timezone, e.g. "9:00 AM". */
-  label: string
+export function getBookingWindow(now: Date, timeZone: string) {
+  const today = localDate(now, timeZone)
+  return { today, lastDate: addDays(today, BOOKING_HORIZON_DAYS) }
 }
 
-/**
- * Computes the UTC instant range covering one full calendar day in a given
- * timezone (local midnight -> next local midnight, expressed as UTC).
- */
-export function getZonedDayRangeUtc(dateStr: string, timeZone: string) {
-  const dayStartUtc = zonedTimeToUtc(dateStr, "00:00", timeZone)
-  const dayEndUtc = new Date(dayStartUtc.getTime() + 24 * 60 * 60 * 1000)
-  return { dayStartUtc, dayEndUtc }
-}
-
-/**
- * Generates every open 15-minute slot for one calendar day in the customer's
- * timezone: all day/night, minus busy ranges from the calendar and minus any
- * slot at or before "now".
- */
-export function generateAvailableSlots({
-  dayStartUtc,
-  dayEndUtc,
-  timeZone,
-  busy,
-  now = new Date(),
-}: {
-  dayStartUtc: Date
-  dayEndUtc: Date
-  timeZone: string
-  busy: BusyRange[]
-  now?: Date
-}): SlotCandidate[] {
-  const busyRanges = busy.map((b) => ({ start: new Date(b.start).getTime(), end: new Date(b.end).getTime() }))
-  const slotMs = SLOT_MINUTES * 60 * 1000
-  const slots: SlotCandidate[] = []
-
-  for (let t = dayStartUtc.getTime(); t < dayEndUtc.getTime(); t += slotMs) {
-    const slotStart = t
-    const slotEnd = t + slotMs
-
-    if (slotStart <= now.getTime()) continue
-
-    const overlapsBusy = busyRanges.some((b) => slotStart < b.end && slotEnd > b.start)
-    if (overlapsBusy) continue
-
-    const slotDate = new Date(slotStart)
-    const label = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    }).format(slotDate)
-
-    slots.push({ startUtc: slotDate.toISOString(), label })
+export function getZonedDayRangeUtc(date: string, timeZone: string) {
+  return {
+    dayStartUtc: startOfLocalDay(date, timeZone),
+    dayEndUtc: startOfLocalDay(addDays(date, 1), timeZone),
   }
+}
 
-  return slots
+export function moveMonth(month: string, months: number): string {
+  const date = new Date(`${month}-01T00:00:00Z`)
+  date.setUTCMonth(date.getUTCMonth() + months)
+  return date.toISOString().slice(0, 7)
+}
+
+export function isBookableSlot(start: Date, timeZone: string, now: Date): boolean {
+  const date = localDate(start, timeZone)
+  const { today, lastDate } = getBookingWindow(now, timeZone)
+  const { dayStartUtc, dayEndUtc } = getZonedDayRangeUtc(date, timeZone)
+  const startMs = start.getTime()
+  return startMs > now.getTime() && date >= today && date <= lastDate &&
+    (startMs - dayStartUtc.getTime()) % SLOT_MS === 0 && startMs + SLOT_MS <= dayEndUtc.getTime()
+}
+
+function* availableStarts({ dayStartUtc, dayEndUtc, busy, now }: {
+  dayStartUtc: Date; dayEndUtc: Date; busy: BusyRange[]; now: Date
+}) {
+  const busyRanges = busy.map(({ start, end }) => [Date.parse(start), Date.parse(end)])
+  for (let start = dayStartUtc.getTime(); start + SLOT_MS <= dayEndUtc.getTime(); start += SLOT_MS) {
+    if (start <= now.getTime()) continue
+    if (busyRanges.some(([busyStart, busyEnd]) => start < busyEnd && start + SLOT_MS > busyStart)) continue
+    yield new Date(start).toISOString()
+  }
+}
+
+export function getAvailableDates(firstDate: string, lastDate: string, timeZone: string, busy: BusyRange[], now: Date) {
+  const openDates: string[] = []
+  for (let date = firstDate; date <= lastDate; date = addDays(date, 1)) {
+    const starts = availableStarts({ ...getZonedDayRangeUtc(date, timeZone), busy, now })
+    if (!starts.next().done) openDates.push(date)
+  }
+  return openDates
+}
+
+export function generateAvailableSlots({ dayStartUtc, dayEndUtc, timeZone, busy, now = new Date() }: {
+  dayStartUtc: Date; dayEndUtc: Date; timeZone: string; busy: BusyRange[]; now?: Date
+}): SlotCandidate[] {
+  const repeatedHours = dayEndUtc.getTime() - dayStartUtc.getTime() > 86_400_000
+  return Array.from(availableStarts({ dayStartUtc, dayEndUtc, busy, now }), startUtc => ({
+    startUtc,
+    label: formatSlotTime(startUtc, timeZone, true, repeatedHours),
+    ...(repeatedHours && { showOffset: true }),
+  }))
 }

@@ -5,6 +5,7 @@
 
 # next.js
 /.next/
+/.next-*/
 /out/
 
 # production
@@ -26,3 +27,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/.stitch-tools/
+/stitch-reference/
+/.next-home/
+/.next-brand-check/
+/.next-favicon-preview/

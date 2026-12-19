@@ -5,11 +5,11 @@ import Script from "next/script"
 // render nothing, so no tracking script reaches the page.
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID
 
-export function GoogleTagManager() {
-  if (!GTM_ID) return null
+export function GoogleTagManager({ nonce }: { nonce?: string }) {
+  if (!GTM_ID || !/^GTM-[A-Z0-9]+$/.test(GTM_ID)) return null
 
   return (
-    <Script id="gtm-init" strategy="afterInteractive">
+    <Script id="gtm-init" nonce={nonce} strategy="afterInteractive">
       {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -22,7 +22,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 // Must be a direct child of <body>, which is why it is separate from the
 // script above rather than bundled into one component.
 export function GoogleTagManagerNoScript() {
-  if (!GTM_ID) return null
+  if (!GTM_ID || !/^GTM-[A-Z0-9]+$/.test(GTM_ID)) return null
 
   return (
     <noscript>

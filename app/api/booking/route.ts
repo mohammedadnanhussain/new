@@ -1,10 +1,14 @@
+import { guardApi, guardAction, readJsonBody } from "@/lib/api-security"
+import { reserveSlot, releaseReservation } from "@/lib/api-state"
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { bookingDetailsSchema } from "@/lib/validations/booking"
-import { SLOT_MINUTES } from "@/lib/booking"
-import { isSlotFree, createBookingEvent } from "@/lib/google-calendar"
+import { SLOT_MS, isBookableSlot } from "@/lib/booking"
+import { isSlotFree, createBookingEvent, logCalendarError } from "@/lib/google-calendar"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
+
+const slotTaken = () => NextResponse.json({ success: false, code: "SLOT_TAKEN" }, { status: 409 })
 
 // Google Calendar doesn't email the organizer for their own event — only
 // invited attendees get a notification. Without this, a booking landing on
@@ -43,26 +47,26 @@ async function notifyOwner({
       to: [process.env.CONTACT_TO_EMAIL!],
       replyTo: email,
       subject: `New booking: ${name} — ${when}`,
-      html: `
-        <table>
-          <tr><td><strong>Name</strong></td><td>${name}</td></tr>
-          <tr><td><strong>Email</strong></td><td>${email}</td></tr>
-          <tr><td><strong>Phone</strong></td><td>${phone}</td></tr>
-          <tr><td><strong>When</strong></td><td>${when} (${timeZone})</td></tr>
-          ${eventLink ? `<tr><td><strong>Calendar</strong></td><td><a href="${eventLink}">${eventLink}</a></td></tr>` : ""}
-        </table>
-      `,
+      text: [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Phone or WhatsApp: ${phone}`,
+        `When: ${when} (${timeZone})`,
+        ...(eventLink ? [`Calendar: ${eventLink}`] : []),
+      ].join("\n"),
     })
-    if (error) console.error("Booking owner-notification email failed:", error)
-  } catch (err) {
-    console.error("Booking owner-notification email error:", err)
+    if (error) console.error("Booking owner-notification email failed")
+  } catch {
+    console.error("Booking owner-notification email failed")
   }
 }
 
 export async function POST(request: Request) {
+  const rejected = await guardApi(request, "booking", 10)
+  if (rejected) return rejected
   let body: unknown
   try {
-    body = await request.json()
+    body = await readJsonBody(request)
   } catch {
     return NextResponse.json({ success: false, message: "Invalid request body" }, { status: 400 })
   }
@@ -78,21 +82,28 @@ export async function POST(request: Request) {
   const { name, email, phone, timeZone, startUtc } = parsed.data
 
   const start = new Date(startUtc)
-  if (start.getTime() <= Date.now()) {
-    return NextResponse.json({ success: false, message: "That time has already passed" }, { status: 400 })
+  const startMs = start.getTime()
+  const now = new Date()
+  if (startMs <= now.getTime()) return slotTaken()
+  if (!isBookableSlot(start, timeZone, now)) {
+    return NextResponse.json({ success: false, message: "Choose an available time within the booking window" }, { status: 400 })
   }
-  const end = new Date(start.getTime() + SLOT_MINUTES * 60 * 1000)
+  const end = new Date(startMs + SLOT_MS)
+
+  const limited = guardAction("booking", 30)
+  if (limited) return limited
+  let reservation: string | null = null
+  let creationStarted = false
 
   try {
-    // Re-check immediately before inserting to narrow the double-booking
-    // race window — the Calendar API has no atomic check-and-insert, so this
-    // is a best-effort guard, not a full guarantee. See implementation plan.
+    reservation = reserveSlot(start, end)
+    if (!reservation) return slotTaken()
     const free = await isSlotFree(start, end)
-    if (!free) {
-      return NextResponse.json({ success: false, code: "SLOT_TAKEN" }, { status: 409 })
-    }
+    if (!free || startMs <= Date.now()) return slotTaken()
 
+    creationStarted = true
     const event = await createBookingEvent({
+      eventId: reservation,
       slot: { startUtc: start.toISOString(), endUtc: end.toISOString(), label: "" },
       name,
       email,
@@ -100,11 +111,17 @@ export async function POST(request: Request) {
       timeZone,
     })
 
+    releaseReservation(reservation)
+    reservation = null
     await notifyOwner({ name, email, phone, timeZone, start, eventLink: event.htmlLink })
 
     return NextResponse.json({ success: true, eventId: event.eventId }, { status: 200 })
   } catch (err) {
-    console.error("Booking creation error:", err)
+    logCalendarError("Booking creation failed", err)
     return NextResponse.json({ success: false, message: "Failed to create booking" }, { status: 502 })
+  } finally {
+    // An interrupted insert may still succeed at Google. Keep only its slot
+    // reserved rather than expiring a global lock and risking a double booking.
+    if (reservation && !creationStarted) releaseReservation(reservation)
   }
 }

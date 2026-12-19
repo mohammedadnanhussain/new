@@ -5,18 +5,19 @@ import "./globals.css"
 import { PageTransition } from "@/components/page-transition"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/google-tag-manager"
-import { Dancing_Script, Caveat } from "next/font/google"
-import Aurora from "@/components/aurora-loader"
+import { Space_Grotesk, Inter } from "next/font/google"
+import { WhatsAppButton } from "@/components/whatsapp-button"
+import { headers } from "next/headers"
 
-const dancingScript = Dancing_Script({
+const headingFont = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-dancing-script",
+  variable: "--font-heading",
   display: "swap",
 })
 
-const caveat = Caveat({
+const bodyFont = Inter({
   subsets: ["latin"],
-  variable: "--font-caveat",
+  variable: "--font-body",
   display: "swap",
 })
 
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "AS Scale",
     images: [
       {
-        url: "/logo.webp",
+        url: "/as-scale-logo.png",
         alt: "AS Scale",
       },
     ],
@@ -46,36 +47,38 @@ export const metadata: Metadata = {
     card: "summary",
     title: "AI Automation Agency | AS Scale",
     description: "AS Scale is an AI automation agency that builds websites, AI agents, AI voice agents, workflow automation, and custom software to help businesses automate operations and scale faster.",
-    images: ["/logo.webp"],
+    images: ["/as-scale-logo.png"],
   },
-  generator: "v0.app",
   icons: {
-    icon: "/siteicon.webp",
+    icon: [
+      { url: "/as-scale-favicon.png", type: "image/png", sizes: "1024x1024" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64 128x128" },
+    ],
+    apple: "/apple-icon.png",
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const nonce = (await headers()).get("x-nonce") || undefined
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="llms.txt" href="/llms.txt" type="text/plain" />
       </head>
-      <body className={`font-sans antialiased ${dancingScript.variable} ${caveat.variable} bg-black min-h-screen text-white relative`}>
+      <body className={`font-sans antialiased ${headingFont.variable} ${bodyFont.variable} bg-white min-h-screen text-zinc-900 relative`}>
         <GoogleTagManagerNoScript />
-        <div className="fixed inset-0 w-full h-full pointer-events-none z-0">
-          <Aurora colorStops={["#475569", "#64748b", "#475569"]} amplitude={1.2} blend={0.6} speed={0.8} />
-        </div>
         <div className="relative z-10">
           <Suspense fallback={null}>
             <PageTransition>{children}</PageTransition>
           </Suspense>
           <SpeedInsights />
         </div>
-        <GoogleTagManager />
+        <WhatsAppButton />
+        <GoogleTagManager nonce={nonce} />
       </body>
     </html>
   )

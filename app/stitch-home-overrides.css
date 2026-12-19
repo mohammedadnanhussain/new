@@ -1,0 +1,133 @@
+.stitch-page{background:white;color:#18181b;font-family:var(--font-body),Arial,sans-serif;min-height:100vh;color-scheme:light}
+.stitch-page .as-scale-logo{display:block;width:142px;height:auto;max-width:none;mix-blend-mode:multiply}
+.stitch-mobile .as-scale-logo,.stitch-chrome-mobile .as-scale-logo{width:128px}
+.stitch-desktop{background:#fff;font-size:15px;line-height:24px;min-height:100vh}
+.stitch-mobile{display:none;background:#fff;font-size:15px;line-height:24px;min-height:100vh}
+.stitch-page .material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:"liga"}
+.stitch-page [class*="font-headline"],.stitch-page [class*="font-label"],.stitch-page .font-display-hero{font-family:var(--font-heading),sans-serif!important}
+.stitch-page [class*="font-body"],.stitch-page .font-code-sm{font-family:var(--font-body),sans-serif!important}
+.stitch-page :focus-visible{outline:2px solid #059669;outline-offset:4px}
+.stitch-page button,.stitch-page a{touch-action:manipulation}
+.stitch-page section[id]{scroll-margin-top:90px}
+.stitch-page .faq-content.hidden{display:none!important}
+.stitch-page #mobile-nav-drawer.hidden,.stitch-page #view-voice.hidden,.stitch-page #view-swarm.hidden{display:none!important}
+.stitch-page h1 .text-transparent{background-image:linear-gradient(90deg,#09090b,#71717a)!important}
+.stitch-dialog-backdrop{position:fixed;inset:0;background:#000b;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px}
+.stitch-dialog{position:relative;width:850px;max-width:100%;max-height:90vh;overflow:auto;border-radius:16px;padding:35px;background:white;min-height:0}
+.stitch-dialog h2{font-size:32px;margin:18px 35px 20px 0}
+.stitch-dialog>p{font-size:14px;margin-bottom:25px}
+.stitch-dialog-close{position:absolute;right:18px;top:10px;font-size:30px;width:44px;height:44px}
+.stitch-dialog label{display:block;font-size:13px;margin:18px 0}
+.stitch-dialog input{display:block;border:1px solid #d4d4d8;padding:12px;width:100%;margin-top:8px}
+.roi-result{padding:24px;background:#f4f4f5;margin:24px 0;display:flex;flex-direction:column;gap:10px}
+.roi-result strong{font-size:40px}.roi-result span{font-size:12px}
+.stitch-page [data-blog-card][hidden]{display:none!important}
+.blog-search-status,.blog-newsletter-status{font-size:11px;line-height:1.5;margin-top:8px;color:#52525b}
+.blog-newsletter-status:not(:empty){padding:10px;background:#f4f4f5;flex-basis:100%}
+.stitch-page [data-contact-form] .challenge-pill[aria-pressed="true"]{background:#18181b!important;color:#fff!important;border-color:#18181b!important}
+.stitch-page [data-contact-form] .challenge-pill[aria-pressed="true"] span{color:#fff!important}
+.stitch-page [data-contact-status]:not(:empty){font-size:14px;line-height:1.6;padding:14px;border-radius:8px;background:#f4f4f5}
+.stitch-page [data-contact-status][data-state="error"]{color:#991b1b;background:#fef2f2}
+.stitch-page [data-contact-status][data-state="success"]{color:#065f46;background:#ecfdf5}
+.stitch-page [data-contact-form] button:disabled{opacity:.6;cursor:wait}
+.stitch-page [data-contact-form] [aria-invalid="true"]{outline:2px solid #b91c1c!important;outline-offset:2px}
+.stitch-page [href="mailto:mohammedadnanhussain@asscale.com"]{min-width:0}
+.stitch-page [href="mailto:mohammedadnanhussain@asscale.com"] .font-body-md{overflow-wrap:anywhere}
+.stitch-page .contact-email-details{min-width:0;flex:1;gap:8px!important}
+.stitch-page .contact-email-address{font-size:12px!important;line-height:18px!important;overflow-wrap:anywhere;white-space:normal}
+:is(#stitch-booking-desktop,#stitch-booking-mobile) {
+ .booking-fixed-duration{padding:10px 12px;display:block;width:100%;text-align:center;font-size:13px;font-weight:600;color:#18181b;background:white;border-radius:5px}
+ [data-booking-part]{min-width:0}
+ .booking-placeholder{font-size:14px;color:#71717a;padding:20px 0}
+ .booking-timezone label{font-size:11px;text-transform:uppercase;font-weight:600;letter-spacing:.04em;color:#71717a;display:block;margin-bottom:8px}
+ .booking-zone-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;font-size:13px;line-height:1.4;font-weight:600;color:#18181b;background:white;border:1px solid #e4e4e7;border-radius:8px;padding:10px;min-height:44px}
+ .booking-zone-trigger svg{flex:none;color:#52525b}
+ .booking-zone-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
+ .booking-zone-pills button{font-size:10px;border:1px solid transparent;border-radius:5px;padding:7px 1px;color:#71717a;background:#f4f4f5;min-height:36px;line-height:1.4}
+ .booking-zone-pills button span{display:block;font-size:9px}
+ .booking-zone-pills button[aria-pressed="true"]{border-color:#18181b;color:#18181b;background:white;font-weight:600}
+ .booking-month-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+ .booking-month-heading h3{font-family:var(--font-heading),sans-serif;font-size:18px;font-weight:600;color:#18181b}
+ .booking-month-heading>div{display:flex;gap:5px}
+ .booking-month-heading button{height:36px;width:36px;font-size:23px;border:1px solid #e4e4e7;border-radius:8px;background:white;color:#52525b}
+ .booking-month-heading button:disabled{opacity:.3;cursor:not-allowed}
+ .booking-day-labels,.booking-date-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+ .booking-day-labels{font-size:10px;color:#a1a1aa;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+ .booking-date-grid button{aspect-ratio:1;min-height:34px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;border:1px solid transparent;border-radius:8px;font:12px var(--font-body),sans-serif;color:#3f3f46;background:#fafafa;transition:background .15s,color .15s,transform .15s}
+ .booking-date-grid button:not(:disabled):hover{border-color:#a1a1aa;background:#f4f4f5;transform:translateY(-1px)}
+ .booking-date-grid button[aria-pressed="true"]{background:#18181b;color:white;font-weight:700;box-shadow:0 0 0 2px white,0 0 0 3px #18181b}
+ .booking-date-grid button:disabled{color:#d4d4d8;background:transparent;cursor:not-allowed}
+ .booking-date-grid button[data-outside="true"]{opacity:.45}
+ .booking-today-dot{width:4px;height:4px;border-radius:50%;background:#10b981}
+ .booking-calendar-note{margin-top:28px;padding-top:18px;border-top:1px solid #e4e4e7;font-size:11px;color:#71717a;line-height:1.6}
+ .booking-slot-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:1px solid #e4e4e7}
+ .booking-slot-heading h3{font-size:13px;font-weight:600;color:#18181b;font-family:var(--font-heading),sans-serif}
+ .booking-slot-heading p{font-size:11px;color:#71717a;margin-top:4px}
+ .booking-format{display:flex;border:1px solid #e4e4e7;padding:2px;border-radius:6px;background:#f4f4f5}
+ .booking-format button{font-size:10px;min-width:29px;min-height:28px;border-radius:4px;color:#71717a}
+ .booking-format button[aria-pressed="true"]{background:white;color:#18181b;box-shadow:0 1px 3px #0001}
+ .booking-slot-status{font-size:12px;color:#71717a;line-height:1.7;padding:14px 0}
+ .booking-availability-error a{display:block;text-decoration:underline;color:#047857;margin-top:10px}
+ .booking-retry{font-size:12px;font-weight:600;padding:8px 12px;background:white;border:1px solid #d4d4d8;border-radius:6px;color:#18181b;margin-top:12px}
+ .booking-slot-list{display:grid;gap:8px;max-height:380px;overflow-y:auto;padding:2px 4px 4px 2px;scrollbar-width:thin;scrollbar-color:#d4d4d8 transparent}
+ .booking-slot-list::-webkit-scrollbar{display:block;width:5px}
+ .booking-slot-list::-webkit-scrollbar-thumb{background:#d4d4d8;border-radius:4px}
+ .booking-time-slot{display:flex;align-items:center;justify-content:space-between;gap:5px;border:1px solid #e4e4e7;border-radius:10px;background:white;padding:11px 10px;color:#3f3f46;font-size:12px;min-height:44px;transition:background .15s,color .15s}
+ .booking-time-slot:hover{border-color:#18181b}
+ .booking-details{display:grid;gap:12px;padding-top:14px;font-size:13px;line-height:1.45;color:#18181b}
+ .booking-details h4{font-size:15px;font-weight:650}
+ .booking-details-summary{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;color:#52525b;font-size:12px}
+ .booking-details-summary p{overflow-wrap:anywhere}
+ .booking-details-summary button{min-height:28px;color:#047857;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+ .booking-details-field{display:grid;gap:4px}
+ .booking-details-field label{font-size:12px;font-weight:600;color:#27272a}
+ .booking-details-field label span,.booking-details-field p{color:#52525b;font-size:11px}
+ .booking-details-field input{width:100%;min-width:0;min-height:42px;background:white;border:1px solid #d4d4d8;border-radius:8px;padding:8px 10px;color:#18181b;font:inherit}
+ .booking-details-field input[aria-invalid=true]{border-color:#b91c1c}
+ .booking-details .booking-details-error{color:#b91c1c}
+ .booking-confirm{background:#18181b;color:white;border-radius:8px;min-height:44px;padding:8px 12px;font-weight:650}
+ .booking-confirm:disabled{opacity:.6;cursor:wait}
+ .booking-confirmation{font-size:13px;line-height:1.6}
+ :is(.booking-zone-trigger,.booking-details input,.booking-details button,.booking-time-slot,.booking-format button):focus-visible{outline:2px solid #047857;outline-offset:2px}
+}
+.booking-zone-popover{z-index:100;width:min(360px,calc(100vw - 24px));padding:0;border-color:#d4d4d8;background:white;color:#18181b;font-family:var(--font-body),sans-serif}
+.booking-zone-popover [cmdk-root]{background:white;color:#18181b}
+.booking-zone-popover [cmdk-input]{font-size:16px}
+.booking-zone-popover [cmdk-list]{max-height:min(300px,calc(var(--radix-popover-content-available-height) - 45px))}
+.booking-zone-popover [cmdk-item]{display:flex;min-height:44px;padding:6px 10px;cursor:pointer;color:#18181b}
+.booking-zone-popover [cmdk-item][data-selected=true]{background:#ecfdf5}
+.booking-zone-popover [cmdk-item] strong,.booking-zone-popover [cmdk-item] small{display:block}
+.booking-zone-popover [cmdk-item] small,.booking-zone-offset{color:#52525b;font-size:11px}
+.booking-zone-offset{margin-left:auto;white-space:nowrap}
+@media(max-width:767px){
+ #stitch-booking-mobile .booking-zone-pills button{min-height:44px;font-size:12px}
+ #stitch-booking-mobile .booking-zone-pills button span{font-size:10px}
+ #stitch-booking-mobile .booking-date-grid button{min-height:40px;font-size:13px}
+ #stitch-booking-mobile .booking-slot-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:340px}
+ #stitch-booking-mobile .booking-details input{font-size:16px;min-height:44px}
+}
+@media(max-width:767px){.stitch-desktop{display:none}.stitch-mobile{display:block}.stitch-dialog{padding:25px 18px}.stitch-dialog h2{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.stitch-page *, .stitch-page *:before,.stitch-page *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:is(#stitch-blog-desktop, #stitch-blog-mobile) .published-guide { display: grid; align-content: start; gap: 12px; padding: 24px; height: 100%; color: #18181b; }
+:is(#stitch-blog-desktop, #stitch-blog-mobile) .published-guide span { font-size: 12px; color: #52525b; }
+:is(#stitch-blog-desktop, #stitch-blog-mobile) .published-guide h2 { font: 600 23px/1.25 var(--font-heading), sans-serif; }
+:is(#stitch-blog-desktop, #stitch-blog-mobile) .published-guide:hover h2 { text-decoration: underline; }
+:is(#stitch-blog-desktop, #stitch-blog-mobile) .published-guide p { font-size: 15px; line-height: 1.6; }
+.document-page .stitch-chrome-mobile { display: none; }
+.document-content { max-width: 840px; margin: auto; padding: 112px 28px 72px; line-height: 1.75; overflow-wrap: anywhere; }
+.document-content h1, .document-content h2, .document-content h3 { font-family: var(--font-heading), sans-serif; color: #18181b; font-weight: 600; }
+.document-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; margin: 16px 0 24px; }
+.document-content h2 { font-size: 1.65rem; line-height: 1.3; margin: 36px 0 12px; }
+.document-content h3 { font-size: 1.2rem; margin: 20px 0 8px; }
+.document-content p, .document-content ul { margin-block: 12px; }
+.document-content ul { list-style: disc; padding-left: 24px; }
+.document-content a, .stitch-dialog a { text-decoration: underline; text-underline-offset: 3px; color: #047857; }
+.document-content a + a { margin-left: 12px; }
+.document-content a svg { display: inline; width: 1em; height: 1em; vertical-align: middle; }
+.document-content hr { margin-block: 32px; border-color: #e4e4e7; }
+@media(max-width: 767px) {
+  .document-page .stitch-chrome-desktop { display: none; }
+  .document-page .stitch-chrome-mobile { display: block; }
+  .document-header { position: sticky; top: 0; z-index: 50; }
+  .document-content { padding: 40px 20px 48px; }
+}

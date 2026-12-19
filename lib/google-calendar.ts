@@ -1,5 +1,3 @@
-// Server-only Google Calendar API access for the booking flow. Never import
-// this from a client component — it reads service-account secrets.
 import "server-only"
 import { google } from "googleapis"
 import type { BusyRange, SlotCandidate } from "@/lib/booking"
@@ -12,13 +10,7 @@ function getCalendarId(): string {
 
 let cachedClient: ReturnType<typeof google.calendar> | null = null
 
-// Auth is a real Google account (OAuth refresh token), not a bare service
-// account: a bare service account cannot invite attendees / send calendar
-// invites (Google returns "cannot invite attendees without Domain-Wide
-// Delegation of Authority"), which this flow relies on as the customer's
-// only confirmation. The refresh token was captured once via a local
-// authorization script — see the implementation plan for how to regenerate
-// it if it's ever revoked.
+// The calendar owner's OAuth credentials allow bookings to invite attendees.
 function getCalendarClient() {
   if (cachedClient) return cachedClient
 
@@ -47,12 +39,29 @@ export async function getBusyRanges(timeMin: Date, timeMax: Date): Promise<BusyR
       timeMax: timeMax.toISOString(),
       items: [{ id: calendarId }],
     },
-  })
+  }, { timeout: 10_000 })
 
-  const busy = res.data.calendars?.[calendarId]?.busy ?? []
-  return busy
-    .filter((b): b is { start: string; end: string } => !!b.start && !!b.end)
-    .map((b) => ({ start: b.start, end: b.end }))
+  const calendars = res.data.calendars ?? {}
+  const entries = Object.values(calendars)
+  const result = calendars[calendarId] ?? (entries.length === 1 ? entries[0] : undefined)
+  if (!result || result.errors?.length) {
+    throw Object.assign(new Error("Calendar free/busy response unavailable"), { code: result?.errors?.[0].reason ?? "FREEBUSY_MISSING_CALENDAR" })
+  }
+
+  return (result.busy ?? []).map(({ start, end }) => {
+    if (!start || !end || !(Date.parse(start) < Date.parse(end))) throw new Error("Invalid calendar busy range")
+    return { start, end }
+  })
+}
+
+export function logCalendarError(message: string, error: unknown) {
+  const failure = error as { code?: unknown; message?: unknown; response?: { status?: unknown } } | null
+  const code = failure?.code
+  const status = failure?.response?.status
+  const reason = failure?.message === "invalid_grant"
+    ? "invalid_grant (reauthorize the booking calendar)"
+    : typeof code === "string" && /^[a-zA-Z0-9_]+$/.test(code) ? code : undefined
+  console.error(message, { status: typeof status === "number" ? status : undefined, reason })
 }
 
 /** True if the given [start, end) window overlaps any existing event. */
@@ -63,12 +72,14 @@ export async function isSlotFree(start: Date, end: Date): Promise<boolean> {
 
 /** Creates the booking event and invites the customer (sendUpdates: "all"). */
 export async function createBookingEvent({
+  eventId,
   slot,
   name,
   email,
   phone,
   timeZone,
 }: {
+  eventId: string
   slot: SlotCandidate & { endUtc: string }
   name: string
   email: string
@@ -82,13 +93,16 @@ export async function createBookingEvent({
     calendarId,
     sendUpdates: "all",
     requestBody: {
+      id: eventId,
       summary: `AS Scale Call — ${name}`,
-      description: `Booked via asscale.com/book-a-call\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nCustomer timezone: ${timeZone}`,
+      description: "Booked via asscale.com/book-a-call",
+      extendedProperties: { private: { bookingPhone: phone, bookingTimeZone: timeZone } },
       start: { dateTime: slot.startUtc },
       end: { dateTime: slot.endUtc },
       attendees: [{ email, displayName: name }],
     },
-  })
+  }, { timeout: 10_000, retry: false })
 
-  return { eventId: res.data.id!, htmlLink: res.data.htmlLink }
+  if (!res.data.id) throw new Error("Calendar event ID missing")
+  return { eventId: res.data.id, htmlLink: res.data.htmlLink }
 }

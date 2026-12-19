@@ -1,151 +1,74 @@
 "use client"
 
-import { useState } from "react"
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { ArrowLeft, Loader2, CalendarCheck } from "lucide-react"
-import { bookingDetailsSchema, type BookingDetailsValues } from "@/lib/validations/booking"
-import type { SlotCandidate } from "@/lib/booking"
+import { useEffect, useRef, useState } from "react"
+import type { UseFormReturn } from "react-hook-form"
+import type { BookingContactValues } from "@/lib/validations/booking"
 
 type Props = {
-  slot: SlotCandidate
-  date: string
+  form: UseFormReturn<BookingContactValues>
+  startUtc: string
   timeZone: string
+  when: string
   onBack: () => void
   onSuccess: () => void
   onSlotTaken: () => void
 }
 
-export function DetailsFormStep({ slot, date, timeZone, onBack, onSuccess, onSlotTaken }: Props) {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<BookingDetailsValues>({
-    resolver: zodResolver(bookingDetailsSchema),
-    defaultValues: { timeZone, startUtc: slot.startUtc },
-  })
+const fields = [
+  { name: "name", label: "Full name", type: "text", autoComplete: "name", maxLength: 120 },
+  { name: "email", label: "Email address", type: "email", autoComplete: "email", maxLength: 254, hint: "We’ll send your calendar invite here." },
+  { name: "phone", label: "Phone or WhatsApp number", type: "tel", autoComplete: "tel", maxLength: 40, hint: "Include your international country code, such as +91 or +1." },
+] as const
 
-  const [serverError, setServerError] = useState<string | null>(null)
+export function DetailsFormStep({ form, startUtc, timeZone, when, onBack, onSuccess, onSlotTaken }: Props) {
+  const title = useRef<HTMLHeadingElement>(null)
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = form
+  const [serverError, setServerError] = useState("")
 
-  const formattedDate = new Date(`${date}T00:00:00`).toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-  })
+  useEffect(() => { title.current?.focus() }, [])
 
-  const onSubmit = handleSubmit(async (values) => {
-    setServerError(null)
+  const onSubmit = handleSubmit(async values => {
+    setServerError("")
     try {
-      const res = await fetch("/api/booking", {
+      const response = await fetch("/api/booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, timeZone, startUtc: slot.startUtc }),
+        body: JSON.stringify({ ...values, timeZone, startUtc }),
       })
-      const json = await res.json()
 
-      if (res.status === 409) {
+      if (response.status === 409) {
         onSlotTaken()
         return
       }
 
-      if (!res.ok || !json.success) {
-        setServerError(json.message ?? "Something went wrong. Please try again.")
-        return
-      }
-
-      onSuccess()
+      const result = await response.json()
+      if (response.ok && result.success) onSuccess()
+      else setServerError(result.message ?? "Could not confirm the booking. Please try again.")
     } catch {
-      setServerError("Network error. Please try again.")
+      setServerError("Connection error. Please try again.")
     }
   })
 
-  return (
-    <form onSubmit={onSubmit} className="space-y-6" noValidate>
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-white">
-          <CalendarCheck className="w-5 h-5 text-slate-400" />
-          <span className="font-semibold">
-            {formattedDate} at {slot.label}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white transition-colors min-h-[44px]"
-        >
-          <ArrowLeft className="w-4 h-4" /> Change time
-        </button>
+  return <form className="booking-details" onSubmit={onSubmit} method="post" noValidate aria-labelledby="booking-details-title">
+    <h4 id="booking-details-title" ref={title} tabIndex={-1}>Your details</h4>
+    <div className="booking-details-summary">
+      <p>{when}</p>
+      <button type="button" onClick={onBack} disabled={isSubmitting}>Change time</button>
+    </div>
+    {fields.map(field => {
+      const id = `booking-${field.name}`
+      const hint = "hint" in field ? field.hint : undefined
+      const error = errors[field.name]?.message
+      const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ")
+      return <div className="booking-details-field" key={field.name}>
+        <label htmlFor={id}>{field.label} <span aria-hidden="true">*</span></label>
+        <input id={id} type={field.type} autoComplete={field.autoComplete} maxLength={field.maxLength}
+          required readOnly={isSubmitting} aria-invalid={!!error} aria-describedby={describedBy || undefined} {...register(field.name)} />
+        {hint && <p id={`${id}-hint`}>{hint}</p>}
+        {error && <p id={`${id}-error`} className="booking-details-error" role="alert">{error}</p>}
       </div>
-
-      <div>
-        <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
-          Full Name <span className="text-white/60">*</span>
-        </label>
-        <input
-          type="text"
-          id="name"
-          placeholder="John Doe"
-          autoComplete="name"
-          {...register("name")}
-          className="w-full px-4 py-3.5 rounded-xl text-base text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20"
-          style={{ backgroundColor: "#16181D" }}
-        />
-        {errors.name && <p className="mt-1.5 text-xs text-red-400">{errors.name.message}</p>}
-      </div>
-
-      <div>
-        <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">
-          Email Address <span className="text-white/60">*</span>
-        </label>
-        <input
-          type="email"
-          id="email"
-          placeholder="john@example.com"
-          autoComplete="email"
-          inputMode="email"
-          {...register("email")}
-          className="w-full px-4 py-3.5 rounded-xl text-base text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20"
-          style={{ backgroundColor: "#16181D" }}
-        />
-        {errors.email && <p className="mt-1.5 text-xs text-red-400">{errors.email.message}</p>}
-        <p className="mt-1.5 text-xs text-slate-500">Your calendar invite will be sent here.</p>
-      </div>
-
-      <div>
-        <label htmlFor="phone" className="block text-sm font-medium text-slate-300 mb-2">
-          Phone Number <span className="text-white/60">*</span>
-        </label>
-        <input
-          type="tel"
-          id="phone"
-          placeholder="+1 555 000 0000"
-          autoComplete="tel"
-          inputMode="tel"
-          {...register("phone")}
-          className="w-full px-4 py-3.5 rounded-xl text-base text-white placeholder-slate-500 outline-none transition-all duration-200 border border-white/10 focus:border-white/50 focus:ring-2 focus:ring-white/20"
-          style={{ backgroundColor: "#16181D" }}
-        />
-        {errors.phone && <p className="mt-1.5 text-xs text-red-400">{errors.phone.message}</p>}
-        <p className="mt-1.5 text-xs text-slate-500">Include your country code.</p>
-      </div>
-
-      <div className="pt-2 space-y-3">
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="w-full py-4 px-8 rounded-xl font-semibold text-black bg-white hover:bg-slate-200 active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-white/10 disabled:opacity-60 disabled:cursor-not-allowed"
-        >
-          {isSubmitting ? (
-            <>
-              Confirming... <Loader2 className="w-4 h-4 animate-spin" />
-            </>
-          ) : (
-            "Confirm Booking"
-          )}
-        </button>
-        {serverError && <p className="text-sm text-center text-red-400">{serverError}</p>}
-      </div>
-    </form>
-  )
+    })}
+    <button className="booking-confirm" type="submit" disabled={isSubmitting}>{isSubmitting ? "Confirming…" : "Confirm booking"}</button>
+    {serverError && <p className="booking-details-error" role="alert">{serverError}</p>}
+  </form>
 }

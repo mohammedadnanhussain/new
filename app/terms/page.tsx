@@ -1,5 +1,5 @@
-import { GlassmorphismNav } from "@/components/glassmorphism-nav"
-import { Footer } from "@/components/footer"
+import { StructuredData } from "@/components/structured-data"
+import { DocumentLayout } from "@/components/document-layout"
 import Link from "next/link"
 import { ArrowRight, Mail, Phone } from "lucide-react"
 
@@ -294,7 +294,7 @@ export default function TermsAndConditionsPage() {
         "@id": "https://asscale.com/#organization",
         "name": "AS Scale",
         "url": "https://asscale.com",
-        "logo": "https://asscale.com/logo.webp",
+        "logo": "https://asscale.com/as-scale-logo.png",
         "description":
           "AS Scale helps businesses automate repetitive work with AI and scale through intelligent automation, delivering AI agents, voice AI, workflow automation, and custom software.",
         "slogan": "Scale Your Business With Us.",
@@ -345,196 +345,140 @@ export default function TermsAndConditionsPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaMarkup) }}
-      />
-      <div className="min-h-screen flex flex-col text-white font-sans selection:bg-white/20 bg-transparent">
-        <div className="relative z-10 flex flex-col flex-grow">
-          <GlassmorphismNav />
+      <StructuredData data={schemaMarkup} />
+      <DocumentLayout>
+        <div>
+          <div>
+            <div
+            >
 
-          <main className="flex-grow pt-28 sm:pt-36 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-            {/* Background glow */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[600px] bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.04),transparent_60%)] pointer-events-none" />
-
-            {/* Narrower than the marketing pages — this is single-column reading copy. */}
-            <div className="max-w-[900px] mx-auto relative z-10">
-
-              {/* Hero Section */}
-              <div className="text-center mb-12 sm:mb-16 mt-4 sm:mt-8 flex flex-col items-center animate-fade-in-up">
-                <div
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-medium mb-6 tracking-wider"
-                  style={{
-                    backgroundColor: "#111317",
-                    borderColor: "rgba(255,255,255,0.08)",
-                    color: "#A1A6B2",
-                  }}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/60"></span>
-                  TERMS &amp; CONDITIONS
-                </div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-semibold mb-6 text-[#FFFFFF] tracking-tight leading-tight max-w-[800px]">
-                  The Ground Rules, Written Plainly
-                </h1>
-                <p
-                  className="text-[15px] sm:text-[17px] md:text-[19px] max-w-[700px] mx-auto leading-relaxed"
-                  style={{ color: "#A1A6B2" }}
-                >
-                  These terms cover how you may use the AS Scale website and what you can expect from us. No hidden clauses, no fine print designed to be skimmed past.
-                </p>
-                <p className="mt-6 text-sm text-slate-400">Last updated: {LAST_UPDATED}</p>
-              </div>
-
-              {/* Terms Sections */}
-              <div className="space-y-5 sm:space-y-6">
-                {termsSections.map((section) => (
-                  <section
-                    key={section.id}
-                    id={section.id}
-                    className="rounded-[24px] p-6 sm:p-8 md:p-10"
-                    style={{
-                      backgroundColor: "#111317",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      boxShadow: "0 10px 40px -10px rgba(0,0,0,0.5)",
-                    }}
-                  >
-                    <h2 className="text-xl sm:text-2xl font-semibold text-white mb-4 tracking-tight">
-                      {section.heading}
-                    </h2>
-                    <div
-                      className="space-y-4 text-[14.5px] sm:text-[15px] leading-relaxed"
-                      style={{ color: "#A1A6B2" }}
-                    >
-                      {section.blocks.map((block, index) => {
-                        if (block.type === "h3") {
-                          return (
-                            <h3
-                              key={index}
-                              className="text-[17px] font-semibold text-white pt-2"
-                            >
-                              {block.text}
-                            </h3>
-                          )
-                        }
-
-                        if (block.type === "list") {
-                          return (
-                            <ul
-                              key={index}
-                              className="list-disc pl-5 space-y-2 marker:text-white/30"
-                            >
-                              {block.items.map((item) => (
-                                <li key={item}>{item}</li>
-                              ))}
-                            </ul>
-                          )
-                        }
-
-                        if (block.link) {
-                          const [before, after] = block.text.split("{link}")
-                          return (
-                            <p key={index}>
-                              {before}
-                              <Link
-                                href={block.link.href}
-                                className="text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
-                              >
-                                {block.link.label}
-                              </Link>
-                              {after}
-                            </p>
-                          )
-                        }
-
-                        return <p key={index}>{block.text}</p>
-                      })}
-                    </div>
-                  </section>
-                ))}
-
-                {/* Contact section — rendered inline rather than as data because it
-                    carries real mailto/tel links and an internal route. */}
-                <section
-                  id="contact"
-                  className="rounded-[24px] p-6 sm:p-8 md:p-10"
-                  style={{
-                    backgroundColor: "#111317",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    boxShadow: "0 10px 40px -10px rgba(0,0,0,0.5)",
-                  }}
-                >
-                  <h2 className="text-xl sm:text-2xl font-semibold text-white mb-4 tracking-tight">
-                    14. Contact Us
-                  </h2>
-                  <div
-                    className="space-y-4 text-[14.5px] sm:text-[15px] leading-relaxed"
-                    style={{ color: "#A1A6B2" }}
-                  >
-                    <p>
-                      If anything in these Terms is unclear, or you need to raise a concern about the Website or our services, please get in touch. Enquiries are handled by Mohammed Adnan Hussain, Founder of AS Scale.
-                    </p>
-                    <div className="flex flex-col gap-3 pt-1">
-                      <a
-                        href={`mailto:${CONTACT_EMAIL}`}
-                        className="inline-flex items-center gap-3 min-h-[44px] text-white hover:text-slate-300 transition-colors break-all"
-                      >
-                        <Mail className="w-4 h-4 shrink-0 text-white/50" />
-                        {CONTACT_EMAIL}
-                      </a>
-                      <a
-                        href={CONTACT_PHONE_HREF}
-                        className="inline-flex items-center gap-3 min-h-[44px] text-white hover:text-slate-300 transition-colors"
-                      >
-                        <Phone className="w-4 h-4 shrink-0 text-white/50" />
-                        {CONTACT_PHONE}
-                      </a>
-                    </div>
-                    <p>
-                      You can also reach us through our{" "}
-                      <Link
-                        href="/contact-us"
-                        className="text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
-                      >
-                        contact page
-                      </Link>
-                      .
-                    </p>
-                  </div>
-                </section>
-              </div>
-
-              {/* CTA Section */}
-              <div className="mt-12 sm:mt-16 p-6 sm:p-10 md:p-14 rounded-[24px] sm:rounded-[32px] bg-gradient-to-br from-[#111317] to-[#0A0C10] border border-white/10 text-center relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-                <div className="relative z-10 max-w-2xl mx-auto">
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
-                    Ready to Talk Specifics?
-                  </h2>
-                  <p className="text-[15px] sm:text-[16px] text-slate-300 mb-8 leading-relaxed">
-                    Terms out of the way — let&apos;s discuss the work. Tell us what you want automated and we will map out what is possible.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-                    <Link
-                      href="/book-a-call"
-                      className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-slate-200 transition-all hover:scale-105"
-                    >
-                      Book a Free Consultation <ArrowRight className="w-5 h-5" />
-                    </Link>
-                    <Link
-                      href="/privacy"
-                      className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/15 text-white font-semibold hover:bg-white/5 transition-all"
-                    >
-                      Read Our Privacy Policy
-                    </Link>
-                  </div>
-                </div>
-              </div>
-
+              TERMS &amp; CONDITIONS
             </div>
-          </main>
+            <h1>
+              The Ground Rules, Written Plainly
+            </h1>
+            <p
+            >
+              These terms cover how you may use the AS Scale website and what you can expect from us. No hidden clauses, no fine print designed to be skimmed past.
+            </p>
+            <p>Last updated: {LAST_UPDATED}</p>
+          </div>
+          <div>
+            {termsSections.map((section) => (
+              <section
+                key={section.id}
+                id={section.id}
+              >
+                <h2>
+                  {section.heading}
+                </h2>
+                <div
+                >
+                  {section.blocks.map((block, index) => {
+                    if (block.type === "h3") {
+                      return (
+                        <h3
+                          key={index}
+                        >
+                          {block.text}
+                        </h3>
+                      )
+                    }
 
-          <Footer />
+                    if (block.type === "list") {
+                      return (
+                        <ul
+                          key={index}
+                        >
+                          {block.items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      )
+                    }
+
+                    if (block.link) {
+                      const [before, after] = block.text.split("{link}")
+                      return (
+                        <p key={index}>
+                          {before}
+                          <Link
+                            href={block.link.href}
+                          >
+                            {block.link.label}
+                          </Link>
+                          {after}
+                        </p>
+                      )
+                    }
+
+                    return <p key={index}>{block.text}</p>
+                  })}
+                </div>
+              </section>
+            ))}
+            <section
+              id="contact"
+            >
+              <h2>
+                14. Contact Us
+              </h2>
+              <div
+              >
+                <p>
+                  If anything in these Terms is unclear, or you need to raise a concern about the Website or our services, please get in touch. Enquiries are handled by Mohammed Adnan Hussain, Founder of AS Scale.
+                </p>
+                <div>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                  >
+                    <Mail />
+                    {CONTACT_EMAIL}
+                  </a>
+                  <a
+                    href={CONTACT_PHONE_HREF}
+                  >
+                    <Phone />
+                    {CONTACT_PHONE}
+                  </a>
+                </div>
+                <p>
+                  You can also reach us through our{" "}
+                  <Link
+                    href="/contact-us"
+                  >
+                    contact page
+                  </Link>
+                  .
+                </p>
+              </div>
+            </section>
+          </div>
+          <div>
+            <div>
+              <h2>
+                Ready to Talk Specifics?
+              </h2>
+              <p>
+                Terms out of the way — let&apos;s discuss the work. Tell us what you want automated and we will map out what is possible.
+              </p>
+              <div>
+                <Link
+                  href="/book-a-call"
+                >
+                  Book a Free Consultation <ArrowRight />
+                </Link>
+                <Link
+                  href="/privacy"
+                >
+                  Read Our Privacy Policy
+                </Link>
+              </div>
+            </div>
+          </div>
+
         </div>
-      </div>
+      </DocumentLayout>
     </>
   )
 }
